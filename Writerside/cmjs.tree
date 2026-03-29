@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="cmjs"
+                 name="CDA MUT Java Spring"
+                 start-page="001-module-01.md">
+
+    <toc-element topic="001-module-01.md"/>
+    <toc-element topic="002-module-02.md"/>
+    <toc-element topic="003-module-03.md"/>
+    <toc-element topic="004-module-04.md"/>
+    <toc-element topic="005-module-05.md"/>
+    <toc-element topic="006-module-06.md"/>
+    <toc-element topic="007-module-07.md"/>
+    <toc-element topic="module-08-00.md">
+        <toc-element topic="module-08-01.md" />
+        <toc-element topic="module-08-02.md" />
+        <toc-element topic="module-08-03.md" />
+        <toc-element topic="module-08-04.md" />
+        <toc-element topic="module-08-98-TP.md" />
+        <toc-element topic="module-08-99-conclusion.md" />
+    </toc-element>
+    <toc-element topic="099-conclusion.md"/>
+</instance-profile>
