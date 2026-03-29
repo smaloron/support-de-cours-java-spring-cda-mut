@@ -1,0 +1,859 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-29T18:01:34.995596"><title>TP : Application DoItNow &laquo; Production-Ready &raquo; | CDA MUT Java Spring</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-isolation-des-donn-es-par-utilisateur","level":0,"title":"Étape 1 : Isolation des données par utilisateur","anchor":"#tape-1-isolation-des-donn-es-par-utilisateur"},{"id":"tape-2-enrichissement-du-mod-le-de-donn-es","level":0,"title":"Étape 2 : Enrichissement du modèle de données","anchor":"#tape-2-enrichissement-du-mod-le-de-donn-es"},{"id":"tape-3-auditing-et-recherche-avanc-e","level":0,"title":"Étape 3 : Auditing et recherche avancée","anchor":"#tape-3-auditing-et-recherche-avanc-e"},{"id":"tape-4-pagination-statistiques-et-initialisation","level":0,"title":"Étape 4 : Pagination, statistiques et initialisation","anchor":"#tape-4-pagination-statistiques-et-initialisation"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Application DoItNow &laquo; Production-Ready &raquo; | CDA MUT Java Spring"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA MUT Java Spring Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-98-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Application DoItNow &laquo; Production-Ready &raquo; | CDA MUT Java Spring"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-98-tp.html#webpage",
+    "url": "writerside-documentation/module-08-98-tp.html",
+    "name": "TP : Application DoItNow &laquo; Production-Ready &raquo; | CDA MUT Java Spring",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA MUT Java Spring Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-98-TP" data-main-title="TP : Application DoItNow « Production-Ready »" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 : MongoDB Avancé -- Modélisation, Requêtes et Données Réelles"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA MUT Java Spring  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-98-TP" id="module-08-98-TP.md">TP : Application DoItNow « Production-Ready »</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="p8nvh_13">Vous &ecirc;tes d&eacute;veloppeur back-end dans une startup qui vient de d&eacute;crocher un premier client important. Le client souhaite un outil de gestion de t&acirc;ches pour ses &eacute;quipes. Le prototype que vous avez d&eacute;velopp&eacute; lors des modules pr&eacute;c&eacute;dents a convaincu le client, mais il exige maintenant des fonctionnalit&eacute;s de production avant de signer le contrat : isolation des donn&eacute;es entre utilisateurs, recherche avanc&eacute;e, pagination des r&eacute;sultats, et un tableau de bord statistique. Vous disposez d'une journ&eacute;e pour livrer cette version.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ol class="list _decimal" id="p8nvh_14" type="1"><li class="list__item" id="p8nvh_15"><p id="p8nvh_20">Isoler les t&acirc;ches par utilisateur gr&acirc;ce au champ <code class="code" id="p8nvh_21">userId</code>.</p></li><li class="list__item" id="p8nvh_16"><p id="p8nvh_22">Enrichir le mod&egrave;le de donn&eacute;es avec priorit&eacute;, tags et date d'&eacute;ch&eacute;ance.</p></li><li class="list__item" id="p8nvh_17"><p id="p8nvh_23">Impl&eacute;menter l'auditing automatique, la recherche full-text et la pagination.</p></li><li class="list__item" id="p8nvh_18"><p id="p8nvh_24">Construire un tableau de bord statistique avec <code class="code" id="p8nvh_25">MongoTemplate</code>.</p></li><li class="list__item" id="p8nvh_19"><p id="p8nvh_26">Pr&eacute;-remplir la base avec des donn&eacute;es de d&eacute;monstration et g&eacute;rer les erreurs de doublon.</p></li></ol></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="p8nvh_27">3 &agrave; 4 heures.</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="p8nvh_28"><li class="list__item" id="p8nvh_29"><p id="p8nvh_33">Application DoItNow fonctionnelle (module 6) avec MongoDB, Spring Security et JWT.</p></li><li class="list__item" id="p8nvh_30"><p id="p8nvh_34">Docker Desktop avec le conteneur MongoDB en fonctionnement.</p></li><li class="list__item" id="p8nvh_31"><p id="p8nvh_35">Postman ou un client HTTP &eacute;quivalent.</p></li><li class="list__item" id="p8nvh_32"><p id="p8nvh_36">MongoDB Compass pour inspecter les donn&eacute;es.</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-isolation-des-donn-es-par-utilisateur" data-toc="tape-1-isolation-des-donn-es-par-utilisateur">&Eacute;tape 1 : Isolation des donn&eacute;es par utilisateur</h2><section class="chapter"><h3 id="1-1-modifier-le-mod-le-task" data-toc="1-1-modifier-le-mod-le-task">1.1 Modifier le mod&egrave;le Task</h3><p id="p8nvh_41">Ajoutez le champ <code class="code" id="p8nvh_42">userId</code> (de type <code class="code" id="p8nvh_43">String</code>, index&eacute;) dans votre entit&eacute; <code class="code" id="p8nvh_44">Task</code>. Ce champ stockera l'identifiant de l'utilisateur propri&eacute;taire de la t&acirc;che.</p></section><section class="chapter"><h3 id="1-2-mettre-jour-le-repository" data-toc="1-2-mettre-jour-le-repository">1.2 Mettre &agrave; jour le repository</h3><p id="p8nvh_45">Ajoutez les query methods suivantes dans <code class="code" id="p8nvh_47">TaskRepository</code>:</p><ul class="list _bullet" id="p8nvh_46"><li class="list__item" id="p8nvh_48"><p id="p8nvh_50"><code class="code" id="p8nvh_51">List&lt;Task&gt; findByUserId(String userId)</code>: r&eacute;cup&eacute;rer toutes les t&acirc;ches d'un utilisateur.</p></li><li class="list__item" id="p8nvh_49"><p id="p8nvh_52"><code class="code" id="p8nvh_53">Optional&lt;Task&gt; findByIdAndUserId(String id, String userId)</code>: r&eacute;cup&eacute;rer une t&acirc;che en v&eacute;rifiant son appartenance.</p></li></ul></section><section class="chapter"><h3 id="1-3-modifier-le-service" data-toc="1-3-modifier-le-service">1.3 Modifier le service</h3><p id="p8nvh_54">Modifiez <code class="code" id="p8nvh_56">TaskService</code> pour :</p><ul class="list _bullet" id="p8nvh_55"><li class="list__item" id="p8nvh_57"><p id="p8nvh_60">Extraire le <code class="code" id="p8nvh_61">userId</code> depuis le <code class="code" id="p8nvh_62">SecurityContextHolder</code> via une m&eacute;thode utilitaire <code class="code" id="p8nvh_63">getCurrentUserId()</code>.</p></li><li class="list__item" id="p8nvh_58"><p id="p8nvh_64">Filtrer toutes les op&eacute;rations (lecture, cr&eacute;ation, mise &agrave; jour, suppression) par le <code class="code" id="p8nvh_65">userId</code> de l'utilisateur connect&eacute;.</p></li><li class="list__item" id="p8nvh_59"><p id="p8nvh_66">Injecter automatiquement le <code class="code" id="p8nvh_67">userId</code> lors de la cr&eacute;ation d'une t&acirc;che.</p></li></ul></section><section class="chapter"><h3 id="1-4-v-rifier-l-isolation" data-toc="1-4-v-rifier-l-isolation">1.4 V&eacute;rifier l'isolation</h3><p id="p8nvh_68">Cr&eacute;ez deux utilisateurs (par exemple <code class="code" id="p8nvh_69">alice@test.com</code> et <code class="code" id="p8nvh_70">bob@test.com</code>), cr&eacute;ez des t&acirc;ches avec chaque utilisateur, puis v&eacute;rifiez qu'Alice ne voit pas les t&acirc;ches de Bob et inversement.</p></section></section><section class="chapter"><h2 id="tape-2-enrichissement-du-mod-le-de-donn-es" data-toc="tape-2-enrichissement-du-mod-le-de-donn-es">&Eacute;tape 2 : Enrichissement du mod&egrave;le de donn&eacute;es</h2><section class="chapter"><h3 id="2-1-cr-er-l-enum-priority" data-toc="2-1-cr-er-l-enum-priority">2.1 Cr&eacute;er l'enum Priority</h3><p id="p8nvh_75">Cr&eacute;ez l'enum <code class="code" id="p8nvh_76">Priority</code> dans le package <code class="code" id="p8nvh_77">model</code> avec les valeurs <code class="code" id="p8nvh_78">LOW</code>, <code class="code" id="p8nvh_79">MEDIUM</code>, <code class="code" id="p8nvh_80">HIGH</code> et <code class="code" id="p8nvh_81">URGENT</code>.</p></section><section class="chapter"><h3 id="2-2-enrichir-l-entit-task" data-toc="2-2-enrichir-l-entit-task">2.2 Enrichir l'entit&eacute; Task</h3><p id="p8nvh_82">Ajoutez les champs suivants &agrave; <code class="code" id="p8nvh_84">Task</code>:</p><ul class="list _bullet" id="p8nvh_83"><li class="list__item" id="p8nvh_85"><p id="p8nvh_88"><code class="code" id="p8nvh_89">priority</code> (type <code class="code" id="p8nvh_90">Priority</code>) avec une valeur par d&eacute;faut <code class="code" id="p8nvh_91">MEDIUM</code> et la validation <code class="code" id="p8nvh_92">@NotNull</code>.</p></li><li class="list__item" id="p8nvh_86"><p id="p8nvh_93"><code class="code" id="p8nvh_94">tags</code> (type <code class="code" id="p8nvh_95">List&lt;String&gt;</code>) initialis&eacute;e comme liste vide.</p></li><li class="list__item" id="p8nvh_87"><p id="p8nvh_96"><code class="code" id="p8nvh_97">dueDate</code> (type <code class="code" id="p8nvh_98">LocalDate</code>) avec la validation <code class="code" id="p8nvh_99">@FutureOrPresent</code>.</p></li></ul></section><section class="chapter"><h3 id="2-3-ajouter-les-query-methods" data-toc="2-3-ajouter-les-query-methods">2.3 Ajouter les query methods</h3><p id="p8nvh_100">Ajoutez dans <code class="code" id="p8nvh_101">TaskRepository</code> les m&eacute;thodes pour filtrer par priorit&eacute;, par tag et pour r&eacute;cup&eacute;rer les t&acirc;ches en retard.</p></section><section class="chapter"><h3 id="2-4-cr-er-les-endpoints" data-toc="2-4-cr-er-les-endpoints">2.4 Cr&eacute;er les endpoints</h3><p id="p8nvh_102">Ajoutez dans <code class="code" id="p8nvh_104">TaskController</code>:</p><ul class="list _bullet" id="p8nvh_103"><li class="list__item" id="p8nvh_105"><p id="p8nvh_108">Le filtrage par priorit&eacute; via <code class="code" id="p8nvh_109">GET /api/tasks?priority=HIGH</code>.</p></li><li class="list__item" id="p8nvh_106"><p id="p8nvh_110">Le filtrage par tag via <code class="code" id="p8nvh_111">GET /api/tasks?tag=finance</code>.</p></li><li class="list__item" id="p8nvh_107"><p id="p8nvh_112">L'endpoint <code class="code" id="p8nvh_113">GET /api/tasks/overdue</code> pour les t&acirc;ches en retard.</p></li></ul></section></section><section class="chapter"><h2 id="tape-3-auditing-et-recherche-avanc-e" data-toc="tape-3-auditing-et-recherche-avanc-e">&Eacute;tape 3 : Auditing et recherche avanc&eacute;e</h2><section class="chapter"><h3 id="3-1-activer-l-auditing" data-toc="3-1-activer-l-auditing">3.1 Activer l'auditing</h3><p id="p8nvh_118">Ajoutez <code class="code" id="p8nvh_119">@EnableMongoAuditing</code> sur votre classe principale et les champs <code class="code" id="p8nvh_120">@CreatedDate</code>/<code class="code" id="p8nvh_121">@LastModifiedDate</code> dans <code class="code" id="p8nvh_122">Task</code>. Ajoutez aussi <code class="code" id="p8nvh_123">@CreatedDate</code> dans <code class="code" id="p8nvh_124">User</code>.</p></section><section class="chapter"><h3 id="3-2-impl-menter-la-recherche-full-text" data-toc="3-2-impl-menter-la-recherche-full-text">3.2 Impl&eacute;menter la recherche full-text</h3><p id="p8nvh_125">Ajoutez dans <code class="code" id="p8nvh_126">TaskRepository</code> une m&eacute;thode <code class="code" id="p8nvh_127">searchTasks</code> annot&eacute;e <code class="code" id="p8nvh_128">@Query</code> qui recherche un mot-cl&eacute; dans le titre <span class="control" id="p8nvh_129">ou</span> la description de l'utilisateur connect&eacute; (insensible &agrave; la casse).</p></section><section class="chapter"><h3 id="3-3-cr-er-l-endpoint-de-recherche" data-toc="3-3-cr-er-l-endpoint-de-recherche">3.3 Cr&eacute;er l'endpoint de recherche</h3><p id="p8nvh_130">Cr&eacute;ez l'endpoint <code class="code" id="p8nvh_131">GET /api/tasks/search?q=rapport</code> dans <code class="code" id="p8nvh_132">TaskController</code>.</p></section><section class="chapter"><h3 id="3-4-v-rifier" data-toc="3-4-v-rifier">3.4 V&eacute;rifier</h3><ul class="list _bullet" id="p8nvh_133"><li class="list__item" id="p8nvh_134"><p id="p8nvh_137">Cr&eacute;ez une t&acirc;che, v&eacute;rifiez dans MongoDB Compass que <code class="code" id="p8nvh_138">createdAt</code> et <code class="code" id="p8nvh_139">updatedAt</code> sont remplis.</p></li><li class="list__item" id="p8nvh_135"><p id="p8nvh_140">Modifiez la t&acirc;che, v&eacute;rifiez que <code class="code" id="p8nvh_141">updatedAt</code> a chang&eacute; mais pas <code class="code" id="p8nvh_142">createdAt</code>.</p></li><li class="list__item" id="p8nvh_136"><p id="p8nvh_143">Testez la recherche avec diff&eacute;rents mots-cl&eacute;s.</p></li></ul></section></section><section class="chapter"><h2 id="tape-4-pagination-statistiques-et-initialisation" data-toc="tape-4-pagination-statistiques-et-initialisation">&Eacute;tape 4 : Pagination, statistiques et initialisation</h2><section class="chapter"><h3 id="4-1-paginer-les-r-sultats" data-toc="4-1-paginer-les-r-sultats">4.1 Paginer les r&eacute;sultats</h3><p id="p8nvh_149">Ajoutez des versions pagin&eacute;es de <code class="code" id="p8nvh_150">findByUserId</code> et <code class="code" id="p8nvh_151">searchTasks</code> dans le repository. Modifiez le service et le controller pour accepter les param&egrave;tres <code class="code" id="p8nvh_152">page</code>, <code class="code" id="p8nvh_153">size</code>, <code class="code" id="p8nvh_154">sortBy</code> et <code class="code" id="p8nvh_155">direction</code>.</p></section><section class="chapter"><h3 id="4-2-construire-le-tableau-de-bord" data-toc="4-2-construire-le-tableau-de-bord">4.2 Construire le tableau de bord</h3><p id="p8nvh_156">Cr&eacute;ez le DTO <code class="code" id="p8nvh_157">TaskStats</code> et le service <code class="code" id="p8nvh_158">TaskStatsService</code> qui utilise <code class="code" id="p8nvh_159">MongoTemplate</code> pour calculer : total, compl&eacute;t&eacute;es, en attente, en retard, taux de compl&eacute;tion, et r&eacute;partition par priorit&eacute;. Exposez ces donn&eacute;es via <code class="code" id="p8nvh_160">GET /api/tasks/stats</code>.</p></section><section class="chapter"><h3 id="4-3-initialiser-les-donn-es-de-d-monstration" data-toc="4-3-initialiser-les-donn-es-de-d-monstration">4.3 Initialiser les donn&eacute;es de d&eacute;monstration</h3><p id="p8nvh_161">Cr&eacute;ez un <code class="code" id="p8nvh_162">DataInitializer</code> qui ins&egrave;re un utilisateur admin et au moins 8 t&acirc;ches vari&eacute;es au premier d&eacute;marrage (seeding conditionnel).</p></section><section class="chapter"><h3 id="4-4-g-rer-les-doublons" data-toc="4-4-g-rer-les-doublons">4.4 G&eacute;rer les doublons</h3><p id="p8nvh_163">Ajoutez un handler <code class="code" id="p8nvh_164">DuplicateKeyException</code> dans votre <code class="code" id="p8nvh_165">GlobalExceptionHandler</code> pour retourner une r&eacute;ponse 409 Conflict propre.</p></section><section class="chapter"><h3 id="4-5-validation-finale" data-toc="4-5-validation-finale">4.5 Validation finale</h3><p id="p8nvh_166">Effectuez le sc&eacute;nario de test suivant :</p><ol class="list _decimal" id="p8nvh_167" type="1"><li class="list__item" id="p8nvh_168"><p id="p8nvh_177">Supprimez la base de donn&eacute;es (ou les collections) pour repartir de z&eacute;ro.</p></li><li class="list__item" id="p8nvh_169"><p id="p8nvh_178">D&eacute;marrez l'application : v&eacute;rifiez que les donn&eacute;es de d&eacute;monstration sont cr&eacute;&eacute;es.</p></li><li class="list__item" id="p8nvh_170"><p id="p8nvh_179">Red&eacute;marrez : v&eacute;rifiez que les donn&eacute;es ne sont pas dupliqu&eacute;es.</p></li><li class="list__item" id="p8nvh_171"><p id="p8nvh_180">Connectez-vous avec l'utilisateur admin.</p></li><li class="list__item" id="p8nvh_172"><p id="p8nvh_181"><code class="code" id="p8nvh_182">GET /api/tasks?page=0&amp;size=3</code>: v&eacute;rifiez la pagination.</p></li><li class="list__item" id="p8nvh_173"><p id="p8nvh_183"><code class="code" id="p8nvh_184">GET /api/tasks/search?q=rapport</code>: v&eacute;rifiez la recherche.</p></li><li class="list__item" id="p8nvh_174"><p id="p8nvh_185"><code class="code" id="p8nvh_186">GET /api/tasks/overdue</code>: v&eacute;rifiez les t&acirc;ches en retard.</p></li><li class="list__item" id="p8nvh_175"><p id="p8nvh_187"><code class="code" id="p8nvh_188">GET /api/tasks/stats</code>: v&eacute;rifiez les statistiques.</p></li><li class="list__item" id="p8nvh_176"><p id="p8nvh_189"><code class="code" id="p8nvh_190">POST /api/auth/register</code> avec <code class="code" id="p8nvh_191">admin@doitnow.com</code>: v&eacute;rifiez le 409.</p></li></ol></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><p id="p8nvh_192">La correction de ce TP correspond &agrave; l'ensemble des modifications d&eacute;crites dans chaque partie du module 8. Voici le r&eacute;capitulatif complet de tous les fichiers.</p><p id="p8nvh_194"><span class="control" id="p8nvh_235"><code class="code" id="p8nvh_236">DoItNowApplication.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure
+    .SpringBootApplication;
+import org.springframework.data.mongodb.config
+    .EnableMongoAuditing;
+
+@SpringBootApplication
+@EnableMongoAuditing
+public class DoItNowApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(
+            DoItNowApplication.class, args);
+    }
+}
+</div><p id="p8nvh_197"><span class="control" id="p8nvh_237"><code class="code" id="p8nvh_238">model/Priority.java</code></span> (nouveau)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+public enum Priority {
+    LOW,
+    MEDIUM,
+    HIGH,
+    URGENT
+}
+</div><p id="p8nvh_200"><span class="control" id="p8nvh_239"><code class="code" id="p8nvh_240">model/Task.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation
+    .LastModifiedDate;
+import org.springframework.data.mongodb.core.index
+    .Indexed;
+import org.springframework.data.mongodb.core.mapping
+    .Document;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Document(collection = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    private String id;
+
+    @Indexed
+    @NotBlank(message =
+        &quot;Le titre est obligatoire&quot;)
+    private String title;
+
+    private String description;
+
+    private boolean completed;
+
+    @Indexed
+    private String userId;
+
+    @NotNull(message =
+        &quot;La priorité est obligatoire&quot;)
+    private Priority priority = Priority.MEDIUM;
+
+    private List&lt;String&gt; tags = new ArrayList&lt;&gt;();
+
+    @FutureOrPresent(message =
+        &quot;La date d'échéance ne peut pas &quot;
+        + &quot;être dans le passé&quot;)
+    private LocalDate dueDate;
+
+    @CreatedDate
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+}
+</div><p id="p8nvh_203"><span class="control" id="p8nvh_241"><code class="code" id="p8nvh_242">model/User.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+import lombok.Data;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index
+    .Indexed;
+import org.springframework.data.mongodb.core.mapping
+    .Document;
+import org.springframework.security.core
+    .GrantedAuthority;
+import org.springframework.security.core.authority
+    .SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails
+    .UserDetails;
+
+import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
+
+@Data
+@Document(collection = &quot;users&quot;)
+public class User implements UserDetails {
+
+    @Id
+    private String id;
+
+    @Indexed(unique = true)
+    private String email;
+
+    private String password;
+
+    @CreatedDate
+    private LocalDateTime createdAt;
+
+    @Override
+    public Collection&lt;? extends GrantedAuthority&gt;
+            getAuthorities() {
+        return List.of(
+            new SimpleGrantedAuthority(&quot;ROLE_USER&quot;));
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+}
+</div><p id="p8nvh_206"><span class="control" id="p8nvh_243"><code class="code" id="p8nvh_244">repository/TaskRepository.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.repository
+    .MongoRepository;
+import org.springframework.data.mongodb.repository
+    .Query;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    // Versions non paginées
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+
+    List&lt;Task&gt; findByUserIdAndPriority(
+        String userId, Priority priority
+    );
+
+    List&lt;Task&gt; findByUserIdAndTagsContaining(
+        String userId, String tag
+    );
+
+    List&lt;Task&gt; findByUserIdAndDueDateBeforeAndCompletedFalse(
+        String userId, LocalDate date
+    );
+
+    // Versions paginées
+    Page&lt;Task&gt; findByUserId(
+        String userId, Pageable pageable
+    );
+
+    // Requêtes @Query
+    @Query(&quot;{ 'userId': ?0, 'completed': false, &quot;
+         + &quot;'dueDate': { $lte: ?1 } }&quot;)
+    List&lt;Task&gt; findOverdueTasks(
+        String userId, LocalDate now
+    );
+
+    @Query(&quot;{ 'userId': ?0, $or: [ &quot;
+         + &quot;{ 'title': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } }, &quot;
+         + &quot;{ 'description': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } } &quot;
+         + &quot;] }&quot;)
+    List&lt;Task&gt; searchTasks(
+        String userId, String keyword
+    );
+
+    @Query(&quot;{ 'userId': ?0, $or: [ &quot;
+         + &quot;{ 'title': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } }, &quot;
+         + &quot;{ 'description': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } } &quot;
+         + &quot;] }&quot;)
+    Page&lt;Task&gt; searchTasks(
+        String userId, String keyword,
+        Pageable pageable
+    );
+}
+</div><p id="p8nvh_209"><span class="control" id="p8nvh_245"><code class="code" id="p8nvh_246">repository/UserRepository.java</code></span> (inchang&eacute;)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.User;
+import org.springframework.data.mongodb.repository
+    .MongoRepository;
+
+import java.util.Optional;
+
+public interface UserRepository
+        extends MongoRepository&lt;User, String&gt; {
+
+    Optional&lt;User&gt; findByEmail(String email);
+}
+</div><p id="p8nvh_212"><span class="control" id="p8nvh_247"><code class="code" id="p8nvh_248">dto/TaskStats.java</code></span> (nouveau)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.dto;
+
+import lombok.Data;
+import java.util.Map;
+
+@Data
+public class TaskStats {
+    private long total;
+    private long completed;
+    private long pending;
+    private long overdue;
+    private double completionRate;
+    private Map&lt;String, Long&gt; tasksByPriority;
+}
+</div><p id="p8nvh_215"><span class="control" id="p8nvh_249"><code class="code" id="p8nvh_250">service/TaskService.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.exception
+    .ResourceNotFoundException;
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.model.User;
+import com.example.doitnow.repository.TaskRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context
+    .SecurityContextHolder;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public TaskService(
+            TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    private String getCurrentUserId() {
+        Authentication auth = SecurityContextHolder
+            .getContext().getAuthentication();
+        User user = (User) auth.getPrincipal();
+        return user.getId();
+    }
+
+    // Version paginée
+    public Page&lt;Task&gt; getAllTasks(
+            int page, int size,
+            String sortBy, String direction) {
+        Sort sort =
+            direction.equalsIgnoreCase(&quot;desc&quot;)
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+        Pageable pageable =
+            PageRequest.of(page, size, sort);
+        return taskRepository.findByUserId(
+            getCurrentUserId(), pageable);
+    }
+
+    public Task getTaskById(String id) {
+        return taskRepository
+            .findByIdAndUserId(
+                id, getCurrentUserId())
+            .orElseThrow(() -&gt;
+                new ResourceNotFoundException(
+                    &quot;Tâche introuvable : &quot; + id));
+    }
+
+    public Task createTask(Task task) {
+        task.setUserId(getCurrentUserId());
+        return taskRepository.save(task);
+    }
+
+    public Task updateTask(
+            String id, Task updatedTask) {
+        Task existing = getTaskById(id);
+        existing.setTitle(updatedTask.getTitle());
+        existing.setDescription(
+            updatedTask.getDescription());
+        existing.setCompleted(
+            updatedTask.isCompleted());
+        existing.setPriority(
+            updatedTask.getPriority());
+        existing.setTags(updatedTask.getTags());
+        existing.setDueDate(
+            updatedTask.getDueDate());
+        return taskRepository.save(existing);
+    }
+
+    public void deleteTask(String id) {
+        Task existing = getTaskById(id);
+        taskRepository.delete(existing);
+    }
+
+    public List&lt;Task&gt; getTasksByPriority(
+            Priority priority) {
+        return taskRepository
+            .findByUserIdAndPriority(
+                getCurrentUserId(), priority);
+    }
+
+    public List&lt;Task&gt; getTasksByTag(String tag) {
+        return taskRepository
+            .findByUserIdAndTagsContaining(
+                getCurrentUserId(), tag);
+    }
+
+    public List&lt;Task&gt; getOverdueTasks() {
+        return taskRepository
+            .findOverdueTasks(
+                getCurrentUserId(),
+                LocalDate.now());
+    }
+
+    public Page&lt;Task&gt; searchTasks(
+            String keyword,
+            int page, int size) {
+        Pageable pageable = PageRequest.of(
+            page, size,
+            Sort.by(&quot;createdAt&quot;).descending());
+        return taskRepository.searchTasks(
+            getCurrentUserId(),
+            keyword, pageable);
+    }
+}
+</div><p id="p8nvh_218"><span class="control" id="p8nvh_251"><code class="code" id="p8nvh_252">service/TaskStatsService.java</code></span> (nouveau)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.dto.TaskStats;
+import com.example.doitnow.model.Task;
+import org.springframework.data.mongodb.core
+    .MongoTemplate;
+import org.springframework.data.mongodb.core
+    .aggregation.Aggregation;
+import org.springframework.data.mongodb.core
+    .aggregation.AggregationResults;
+import org.springframework.data.mongodb.core.query
+    .Criteria;
+import org.springframework.data.mongodb.core.query
+    .Query;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+
+@Service
+public class TaskStatsService {
+
+    private final MongoTemplate mongoTemplate;
+
+    public TaskStatsService(
+            MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
+
+    public TaskStats getStatsForUser(
+            String userId) {
+        TaskStats stats = new TaskStats();
+
+        // Total
+        Query baseQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId));
+        long total = mongoTemplate
+            .count(baseQuery, Task.class);
+        stats.setTotal(total);
+
+        // Complétées
+        Query completedQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId)
+                .and(&quot;completed&quot;).is(true));
+        long completed = mongoTemplate
+            .count(completedQuery, Task.class);
+        stats.setCompleted(completed);
+        stats.setPending(total - completed);
+
+        // En retard
+        Query overdueQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId)
+                .and(&quot;completed&quot;).is(false)
+                .and(&quot;dueDate&quot;)
+                .lt(LocalDate.now()));
+        stats.setOverdue(mongoTemplate
+            .count(overdueQuery, Task.class));
+
+        // Taux de complétion
+        stats.setCompletionRate(total &gt; 0
+            ? Math.round(
+                (double) completed / total
+                * 10000.0) / 100.0
+            : 0);
+
+        // Agrégation par priorité
+        Aggregation aggByPriority =
+            Aggregation.newAggregation(
+                Aggregation.match(
+                    Criteria.where(&quot;userId&quot;)
+                        .is(userId)),
+                Aggregation.group(&quot;priority&quot;)
+                    .count().as(&quot;count&quot;),
+                Aggregation.project(&quot;count&quot;)
+                    .and(&quot;_id&quot;).as(&quot;priority&quot;));
+
+        AggregationResults&lt;org.bson.Document&gt;
+            results = mongoTemplate.aggregate(
+                aggByPriority, &quot;tasks&quot;,
+                org.bson.Document.class);
+
+        Map&lt;String, Long&gt; tasksByPriority =
+            new HashMap&lt;&gt;();
+        for (org.bson.Document doc
+                : results.getMappedResults()) {
+            tasksByPriority.put(
+                doc.getString(&quot;priority&quot;),
+                doc.get(&quot;count&quot;, Number.class)
+                    .longValue());
+        }
+        stats.setTasksByPriority(tasksByPriority);
+
+        return stats;
+    }
+}
+</div><p id="p8nvh_221"><span class="control" id="p8nvh_253"><code class="code" id="p8nvh_254">controller/TaskController.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.controller;
+
+import com.example.doitnow.dto.TaskStats;
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.model.User;
+import com.example.doitnow.service.TaskService;
+import com.example.doitnow.service.TaskStatsService;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context
+    .SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+    private final TaskStatsService taskStatsService;
+
+    public TaskController(
+            TaskService taskService,
+            TaskStatsService taskStatsService) {
+        this.taskService = taskService;
+        this.taskStatsService = taskStatsService;
+    }
+
+    @GetMapping
+    public Page&lt;Task&gt; getTasks(
+            @RequestParam(defaultValue = &quot;0&quot;)
+                int page,
+            @RequestParam(defaultValue = &quot;10&quot;)
+                int size,
+            @RequestParam(
+                defaultValue = &quot;createdAt&quot;)
+                String sortBy,
+            @RequestParam(defaultValue = &quot;desc&quot;)
+                String direction) {
+        return taskService.getAllTasks(
+            page, size, sortBy, direction);
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Task&gt; getTaskById(
+            @PathVariable String id) {
+        return ResponseEntity.ok(
+            taskService.getTaskById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Task&gt; createTask(
+            @Valid @RequestBody Task task) {
+        Task created =
+            taskService.createTask(task);
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(created);
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Task&gt; updateTask(
+            @PathVariable String id,
+            @Valid @RequestBody Task task) {
+        return ResponseEntity.ok(
+            taskService.updateTask(id, task));
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteTask(
+            @PathVariable String id) {
+        taskService.deleteTask(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(&quot;/overdue&quot;)
+    public ResponseEntity&lt;List&lt;Task&gt;&gt;
+            getOverdueTasks() {
+        return ResponseEntity.ok(
+            taskService.getOverdueTasks());
+    }
+
+    @GetMapping(&quot;/search&quot;)
+    public Page&lt;Task&gt; searchTasks(
+            @RequestParam String q,
+            @RequestParam(defaultValue = &quot;0&quot;)
+                int page,
+            @RequestParam(defaultValue = &quot;10&quot;)
+                int size) {
+        return taskService.searchTasks(
+            q, page, size);
+    }
+
+    @GetMapping(&quot;/stats&quot;)
+    public TaskStats getStats() {
+        Authentication auth =
+            SecurityContextHolder.getContext()
+                .getAuthentication();
+        User user = (User) auth.getPrincipal();
+        return taskStatsService
+            .getStatsForUser(user.getId());
+    }
+}
+</div><p id="p8nvh_224"><span class="control" id="p8nvh_255"><code class="code" id="p8nvh_256">controller/AuthController.java</code></span> (inchang&eacute;)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.controller;
+
+import com.example.doitnow.model.User;
+import com.example.doitnow.security.JwtUtil;
+import com.example.doitnow.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication
+    .AuthenticationManager;
+import org.springframework.security.authentication
+    .UsernamePasswordAuthenticationToken;
+import org.springframework.security.core
+    .Authentication;
+import org.springframework.security.core.userdetails
+    .UserDetails;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping(&quot;/api/auth&quot;)
+public class AuthController {
+
+    private final UserService userService;
+    private final AuthenticationManager
+        authenticationManager;
+    private final JwtUtil jwtUtil;
+
+    public AuthController(
+            UserService userService,
+            AuthenticationManager
+                authenticationManager,
+            JwtUtil jwtUtil) {
+        this.userService = userService;
+        this.authenticationManager =
+            authenticationManager;
+        this.jwtUtil = jwtUtil;
+    }
+
+    @PostMapping(&quot;/register&quot;)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            register(@RequestBody User user) {
+        userService.register(user);
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(Map.of(&quot;message&quot;,
+                &quot;Utilisateur enregistré &quot;
+                + &quot;avec succès&quot;));
+    }
+
+    @PostMapping(&quot;/login&quot;)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            login(@RequestBody User user) {
+        Authentication authentication =
+            authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                    user.getEmail(),
+                    user.getPassword()));
+        UserDetails userDetails =
+            (UserDetails) authentication
+                .getPrincipal();
+        String token = jwtUtil.generateToken(
+            userDetails.getUsername());
+        return ResponseEntity.ok(
+            Map.of(&quot;token&quot;, token));
+    }
+}
+</div><p id="p8nvh_227"><span class="control" id="p8nvh_257"><code class="code" id="p8nvh_258">exception/GlobalExceptionHandler.java</code></span> (version compl&egrave;te)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.exception;
+
+import org.springframework.dao
+    .DuplicateKeyException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind
+    .MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation
+    .ExceptionHandler;
+import org.springframework.web.bind.annotation
+    .RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(
+        ResourceNotFoundException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            handleNotFound(
+                ResourceNotFoundException ex) {
+        Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
+        error.put(&quot;error&quot;, &quot;Non trouvé&quot;);
+        error.put(&quot;message&quot;, ex.getMessage());
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(error);
+    }
+
+    @ExceptionHandler(
+        MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            handleValidation(
+            MethodArgumentNotValidException ex) {
+        Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
+        ex.getBindingResult()
+            .getFieldErrors()
+            .forEach(err -&gt; errors.put(
+                err.getField(),
+                err.getDefaultMessage()));
+        return ResponseEntity.badRequest()
+            .body(errors);
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            handleDuplicateKey(
+                DuplicateKeyException ex) {
+        Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
+        error.put(&quot;error&quot;, &quot;Conflit&quot;);
+        error.put(&quot;message&quot;,
+            &quot;Un enregistrement avec cette &quot;
+            + &quot;valeur unique existe déjà. &quot;
+            + &quot;Vérifiez que l'email n'est &quot;
+            + &quot;pas déjà utilisé.&quot;);
+        return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(error);
+    }
+}
+</div><p id="p8nvh_230"><span class="control" id="p8nvh_259"><code class="code" id="p8nvh_260">config/DataInitializer.java</code></span> (nouveau)</p><div class="code-block" data-lang="java">
+package com.example.doitnow.config;
+
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.model.User;
+import com.example.doitnow.repository
+    .TaskRepository;
+import com.example.doitnow.repository
+    .UserRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password
+    .PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Component
+public class DataInitializer
+        implements CommandLineRunner {
+
+    private final UserRepository userRepository;
+    private final TaskRepository taskRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public DataInitializer(
+            UserRepository userRepository,
+            TaskRepository taskRepository,
+            PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.taskRepository = taskRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public void run(String... args) {
+        if (userRepository.count() &gt; 0) {
+            System.out.println(
+                &quot;Base déjà initialisée. &quot;
+                + &quot;Seeding ignoré.&quot;);
+            return;
+        }
+
+        System.out.println(
+            &quot;Initialisation des données &quot;
+            + &quot;de démonstration...&quot;);
+
+        User admin = new User();
+        admin.setEmail(&quot;admin@doitnow.com&quot;);
+        admin.setPassword(
+            passwordEncoder.encode(&quot;admin123&quot;));
+        admin = userRepository.save(admin);
+
+        List&lt;Task&gt; tasks = List.of(
+            createTask(
+                &quot;Rédiger le rapport Q3&quot;,
+                &quot;Inclure les chiffres de vente&quot;,
+                Priority.HIGH,
+                List.of(&quot;rapport&quot;, &quot;finance&quot;),
+                LocalDate.now().plusDays(7),
+                false, admin.getId()),
+            createTask(
+                &quot;Préparer la réunion client&quot;,
+                &quot;Slides + démo&quot;,
+                Priority.URGENT,
+                List.of(&quot;client&quot;, &quot;présentation&quot;),
+                LocalDate.now().plusDays(2),
+                false, admin.getId()),
+            createTask(
+                &quot;Mettre à jour la documentation&quot;,
+                &quot;API endpoints&quot;,
+                Priority.MEDIUM,
+                List.of(&quot;docs&quot;, &quot;technique&quot;),
+                LocalDate.now().plusDays(14),
+                false, admin.getId()),
+            createTask(
+                &quot;Corriger le bug #42&quot;,
+                &quot;NullPointerException en prod&quot;,
+                Priority.HIGH,
+                List.of(&quot;bug&quot;, &quot;production&quot;),
+                LocalDate.now().minusDays(1),
+                false, admin.getId()),
+            createTask(
+                &quot;Organiser le team building&quot;,
+                &quot;Réserver le restaurant&quot;,
+                Priority.LOW,
+                List.of(&quot;équipe&quot;, &quot;social&quot;),
+                LocalDate.now().plusDays(30),
+                false, admin.getId()),
+            createTask(
+                &quot;Déployer la v2.1&quot;,
+                &quot;Suivre la checklist&quot;,
+                Priority.HIGH,
+                List.of(&quot;déploiement&quot;),
+                LocalDate.now().minusDays(3),
+                true, admin.getId()),
+            createTask(
+                &quot;Revoir les pull requests&quot;,
+                &quot;3 PR en attente&quot;,
+                Priority.MEDIUM,
+                List.of(&quot;code-review&quot;),
+                LocalDate.now().plusDays(1),
+                true, admin.getId()),
+            createTask(
+                &quot;Commander les fournitures&quot;,
+                &quot;Post-it, marqueurs&quot;,
+                Priority.LOW,
+                List.of(&quot;admin&quot;, &quot;bureau&quot;),
+                LocalDate.now().plusDays(10),
+                false, admin.getId()));
+
+        taskRepository.saveAll(tasks);
+        System.out.println(tasks.size()
+            + &quot; tâches créées pour &quot;
+            + admin.getEmail());
+    }
+
+    private Task createTask(
+            String title, String description,
+            Priority priority,
+            List&lt;String&gt; tags,
+            LocalDate dueDate,
+            boolean completed,
+            String userId) {
+        Task task = new Task();
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setPriority(priority);
+        task.setTags(tags);
+        task.setDueDate(dueDate);
+        task.setCompleted(completed);
+        task.setUserId(userId);
+        return task;
+    }
+}
+</div><p id="p8nvh_233"><span class="control" id="p8nvh_261">R&eacute;capitulatif des fichiers :</span></p><div class="table-wrapper"><table class="wide" id="p8nvh_234"><thead><tr class="ijRowHead" id="p8nvh_262"><th id="p8nvh_277"><p>Fichier</p></th><th id="p8nvh_278"><p>Action</p></th></tr></thead><tbody><tr id="p8nvh_263"><td id="p8nvh_279"><p><code class="code" id="p8nvh_281">DoItNowApplication.java</code></p></td><td id="p8nvh_280"><p>Modifi&eacute; : ajout <code class="code" id="p8nvh_282">@EnableMongoAuditing</code></p></td></tr><tr id="p8nvh_264"><td id="p8nvh_283"><p><code class="code" id="p8nvh_285">model/Priority.java</code></p></td><td id="p8nvh_284"><p>Nouveau</p></td></tr><tr id="p8nvh_265"><td id="p8nvh_286"><p><code class="code" id="p8nvh_288">model/Task.java</code></p></td><td id="p8nvh_287"><p>Modifi&eacute; : userId, priority, tags, dueDate, auditing</p></td></tr><tr id="p8nvh_266"><td id="p8nvh_289"><p><code class="code" id="p8nvh_291">model/User.java</code></p></td><td id="p8nvh_290"><p>Modifi&eacute; : ajout <code class="code" id="p8nvh_292">@CreatedDate</code></p></td></tr><tr id="p8nvh_267"><td id="p8nvh_293"><p><code class="code" id="p8nvh_295">repository/TaskRepository.java</code></p></td><td id="p8nvh_294"><p>Modifi&eacute; : query methods, <code class="code" id="p8nvh_296">@Query</code>, pagination</p></td></tr><tr id="p8nvh_268"><td id="p8nvh_297"><p><code class="code" id="p8nvh_299">repository/UserRepository.java</code></p></td><td id="p8nvh_298"><p>Inchang&eacute;</p></td></tr><tr id="p8nvh_269"><td id="p8nvh_300"><p><code class="code" id="p8nvh_302">dto/TaskStats.java</code></p></td><td id="p8nvh_301"><p>Nouveau</p></td></tr><tr id="p8nvh_270"><td id="p8nvh_303"><p><code class="code" id="p8nvh_305">service/TaskService.java</code></p></td><td id="p8nvh_304"><p>Modifi&eacute; : filtrage userId, pagination, recherche</p></td></tr><tr id="p8nvh_271"><td id="p8nvh_306"><p><code class="code" id="p8nvh_308">service/TaskStatsService.java</code></p></td><td id="p8nvh_307"><p>Nouveau</p></td></tr><tr id="p8nvh_272"><td id="p8nvh_309"><p><code class="code" id="p8nvh_311">service/UserService.java</code></p></td><td id="p8nvh_310"><p>Inchang&eacute;</p></td></tr><tr id="p8nvh_273"><td id="p8nvh_312"><p><code class="code" id="p8nvh_314">controller/TaskController.java</code></p></td><td id="p8nvh_313"><p>Modifi&eacute; : endpoints enrichis</p></td></tr><tr id="p8nvh_274"><td id="p8nvh_315"><p><code class="code" id="p8nvh_317">controller/AuthController.java</code></p></td><td id="p8nvh_316"><p>Inchang&eacute;</p></td></tr><tr id="p8nvh_275"><td id="p8nvh_318"><p><code class="code" id="p8nvh_320">exception/GlobalExceptionHandler.java</code></p></td><td id="p8nvh_319"><p>Modifi&eacute; : handler DuplicateKeyException</p></td></tr><tr id="p8nvh_276"><td id="p8nvh_321"><p><code class="code" id="p8nvh_323">config/DataInitializer.java</code></p></td><td id="p8nvh_322"><p>Nouveau</p></td></tr></tbody></table></div></div></div></section><div class="last-modified">19 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-04.html" class="navigation-links__prev">Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB</a><a href="module-08-99-conclusion.html" class="navigation-links__next">Conclusion</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-29T18:01:35.198373"><title>Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB | CDA MUT Java Spring</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"seeding-pr-remplir-la-base-au-d-marrage","level":0,"title":"Seeding : pré-remplir la base au démarrage","anchor":"#seeding-pr-remplir-la-base-au-d-marrage"},{"id":"gestion-de-duplicatekeyexception","level":0,"title":"Gestion de DuplicateKeyException","anchor":"#gestion-de-duplicatekeyexception"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB | CDA MUT Java Spring"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA MUT Java Spring Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB | CDA MUT Java Spring"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-04.html#webpage",
+    "url": "writerside-documentation/module-08-04.html",
+    "name": "Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB | CDA MUT Java Spring",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA MUT Java Spring Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-04" data-main-title="Initialisation des Données et Gestion d'Erreurs MongoDB" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 : MongoDB Avancé -- Modélisation, Requêtes et Données Réelles"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA MUT Java Spring  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-04" id="module-08-04.md">Initialisation des Données et Gestion d'Erreurs MongoDB</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jw8w5d_8">Votre application est presque pr&ecirc;te pour la production. Mais deux sujets importants restent &agrave; traiter : comment pr&eacute;-remplir la base de donn&eacute;es avec des donn&eacute;es de d&eacute;monstration au d&eacute;marrage, et comment g&eacute;rer proprement les erreurs sp&eacute;cifiques &agrave; MongoDB ?</p><p id="-jw8w5d_9">Imaginez que vous ouvriez un nouveau restaurant. Avant le jour d'ouverture, vous ne laissez pas la cuisine compl&egrave;tement vide : vous pr&eacute;parez quelques plats de d&eacute;monstration pour les photos du menu, vous remplissez les &eacute;tag&egrave;res avec les ingr&eacute;dients de base. Et vous pr&eacute;voyez aussi comment r&eacute;agir si un client commande un plat qui n'existe plus (rupture de stock) : vous ne lui envoyez pas une erreur technique incompr&eacute;hensible, vous lui proposez une alternative avec un message clair. C'est exactement ce que nous allons faire dans cette partie.</p></section><section class="chapter"><h2 id="seeding-pr-remplir-la-base-au-d-marrage" data-toc="seeding-pr-remplir-la-base-au-d-marrage">Seeding : pr&eacute;-remplir la base au d&eacute;marrage</h2><p id="-jw8w5d_10">Avez-vous d&eacute;j&agrave; install&eacute; un logiciel qui, au premier lancement, vous accueille avec des donn&eacute;es d'exemple pour vous montrer comment il fonctionne ? C'est le principe du &laquo; seeding &raquo; (litt&eacute;ralement &laquo; ensemencement &raquo;) : injecter des donn&eacute;es de d&eacute;monstration dans la base au d&eacute;marrage de l'application.</p><p id="-jw8w5d_11">En d&eacute;veloppement, c'est extr&ecirc;mement utile : au lieu de devoir cr&eacute;er manuellement des utilisateurs et des t&acirc;ches apr&egrave;s chaque remise &agrave; z&eacute;ro de la base, les donn&eacute;es sont l&agrave; automatiquement. Spring Boot fournit un m&eacute;canisme simple pour cela : le <code class="code" id="-jw8w5d_15">CommandLineRunner</code>, un composant qui s'ex&eacute;cute automatiquement au lancement de l'application, juste apr&egrave;s que tout est initialis&eacute;.</p><p id="-jw8w5d_12">Le point crucial est le <span class="control" id="-jw8w5d_16">seeding conditionnel</span>: on ne veut pr&eacute;-remplir la base que si elle est vide. Sinon, &agrave; chaque red&eacute;marrage, on dupliquerait les donn&eacute;es.</p><section class="chapter"><h3 id="exemple-pratique-data-initializer" data-toc="exemple-pratique-data-initializer">Exemple pratique : le DataInitializer</h3><div class="code-block" data-lang="java">
+package com.example.doitnow.config;
+
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.model.User;
+import com.example.doitnow.repository
+    .TaskRepository;
+import com.example.doitnow.repository
+    .UserRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password
+    .PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Component
+public class DataInitializer
+        implements CommandLineRunner {
+
+    private final UserRepository userRepository;
+    private final TaskRepository taskRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public DataInitializer(
+            UserRepository userRepository,
+            TaskRepository taskRepository,
+            PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.taskRepository = taskRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public void run(String... args) {
+        // Ne seeder que si la base est vide
+        if (userRepository.count() &gt; 0) {
+            System.out.println(
+                &quot;Base déjà initialisée. &quot;
+                + &quot;Seeding ignoré.&quot;);
+            return;
+        }
+
+        System.out.println(
+            &quot;Initialisation des données &quot;
+            + &quot;de démonstration...&quot;);
+
+        // Créer un utilisateur admin
+        User admin = new User();
+        admin.setEmail(&quot;admin@doitnow.com&quot;);
+        admin.setPassword(
+            passwordEncoder.encode(&quot;admin123&quot;));
+        admin = userRepository.save(admin);
+
+        // Créer des tâches variées
+        List&lt;Task&gt; tasks = List.of(
+            createTask(
+                &quot;Rédiger le rapport Q3&quot;,
+                &quot;Inclure les chiffres de vente&quot;,
+                Priority.HIGH,
+                List.of(&quot;rapport&quot;, &quot;finance&quot;),
+                LocalDate.now().plusDays(7),
+                false, admin.getId()),
+            createTask(
+                &quot;Préparer la réunion client&quot;,
+                &quot;Slides + démo&quot;,
+                Priority.URGENT,
+                List.of(&quot;client&quot;, &quot;présentation&quot;),
+                LocalDate.now().plusDays(2),
+                false, admin.getId()),
+            createTask(
+                &quot;Mettre à jour la documentation&quot;,
+                &quot;API endpoints&quot;,
+                Priority.MEDIUM,
+                List.of(&quot;docs&quot;, &quot;technique&quot;),
+                LocalDate.now().plusDays(14),
+                false, admin.getId()),
+            createTask(
+                &quot;Corriger le bug #42&quot;,
+                &quot;NullPointerException en prod&quot;,
+                Priority.HIGH,
+                List.of(&quot;bug&quot;, &quot;production&quot;),
+                LocalDate.now().minusDays(1),
+                false, admin.getId()),
+            createTask(
+                &quot;Organiser le team building&quot;,
+                &quot;Réserver le restaurant&quot;,
+                Priority.LOW,
+                List.of(&quot;équipe&quot;, &quot;social&quot;),
+                LocalDate.now().plusDays(30),
+                false, admin.getId()),
+            createTask(
+                &quot;Déployer la v2.1&quot;,
+                &quot;Suivre la checklist&quot;,
+                Priority.HIGH,
+                List.of(&quot;déploiement&quot;, &quot;production&quot;),
+                LocalDate.now().minusDays(3),
+                true, admin.getId()),
+            createTask(
+                &quot;Revoir les pull requests&quot;,
+                &quot;3 PR en attente&quot;,
+                Priority.MEDIUM,
+                List.of(&quot;code-review&quot;, &quot;technique&quot;),
+                LocalDate.now().plusDays(1),
+                true, admin.getId()),
+            createTask(
+                &quot;Commander les fournitures&quot;,
+                &quot;Post-it, marqueurs&quot;,
+                Priority.LOW,
+                List.of(&quot;admin&quot;, &quot;bureau&quot;),
+                LocalDate.now().plusDays(10),
+                false, admin.getId())
+        );
+
+        taskRepository.saveAll(tasks);
+        System.out.println(
+            tasks.size()
+            + &quot; tâches de démonstration créées &quot;
+            + &quot;pour &quot; + admin.getEmail());
+    }
+
+    private Task createTask(
+            String title, String description,
+            Priority priority, List&lt;String&gt; tags,
+            LocalDate dueDate, boolean completed,
+            String userId) {
+        Task task = new Task();
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setPriority(priority);
+        task.setTags(tags);
+        task.setDueDate(dueDate);
+        task.setCompleted(completed);
+        task.setUserId(userId);
+        return task;
+    }
+}
+</div><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="540px" preserveAspectRatio="none" style="width:461px;height:540px;background:#FFFFFF;" version="1.1" viewBox="0 0 461 540" width="461px" zoomAndPan="magnify"><defs/><g><ellipse cx="220.75" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;"/><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="207" x="117.25" y="50"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="187" x="127.25" y="71.6016">Application Spring Boot d&#233;marre</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="195" x="123.25" y="104.1328"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="175" x="133.25" y="125.7344">DataInitializer.run() est appel&#233;</text><polygon fill="#F1F1F1" points="143.75,158.2656,297.75,158.2656,309.75,170.2656,297.75,182.2656,143.75,182.2656,131.75,170.2656,143.75,158.2656" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="154" x="143.75" y="174.4229">userRepository.count() &gt; 0 ?</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="17" x="114.75" y="167.9453">oui</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="21" x="309.75" y="167.9453">non</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="190" x="11" y="192.2656"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="170" x="21" y="213.8672">Afficher "Base d&#233;j&#224; initialis&#233;e"</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="105" x="53.5" y="246.3984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="85" x="63.5" y="268">Seeding ignor&#233;</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="158" x="256.5" y="192.2656"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="138" x="266.5" y="213.8672">Cr&#233;er l'utilisateur admin</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="150" x="260.5" y="246.3984"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="130" x="270.5" y="268">Cr&#233;er 8 t&#226;ches vari&#233;es</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="174" x="248.5" y="300.5313"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="154" x="258.5" y="322.1328">Sauvegarder avec saveAll()</text><rect fill="#F1F1F1" height="34.1328" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="229" x="221" y="354.6641"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="209" x="231" y="376.2656">Afficher le nombre de t&#226;ches cr&#233;&#233;es</text><polygon fill="#F1F1F1" points="220.75,394.7969,232.75,406.7969,220.75,418.7969,208.75,406.7969,220.75,394.7969" style="stroke:#181818;stroke-width:0.5;"/><rect fill="#F1F1F1" height="48.2656" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="180" x="130.75" y="438.7969"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="160" x="140.75" y="460.3984">Application pr&#234;te &#224; recevoir</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="76" x="182.75" y="474.5313">des requ&#234;tes</text><ellipse cx="220.75" cy="518.0625" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;"/><ellipse cx="220.75" cy="518.0625" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="220.75" x2="220.75" y1="30" y2="50"/><polygon fill="#181818" points="216.75,40,220.75,50,224.75,40,220.75,44" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="220.75" x2="220.75" y1="84.1328" y2="104.1328"/><polygon fill="#181818" points="216.75,94.1328,220.75,104.1328,224.75,94.1328,220.75,98.1328" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="106" x2="106" y1="226.3984" y2="246.3984"/><polygon fill="#181818" points="102,236.3984,106,246.3984,110,236.3984,106,240.3984" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="335.5" y1="226.3984" y2="246.3984"/><polygon fill="#181818" points="331.5,236.3984,335.5,246.3984,339.5,236.3984,335.5,240.3984" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="335.5" y1="280.5313" y2="300.5313"/><polygon fill="#181818" points="331.5,290.5313,335.5,300.5313,339.5,290.5313,335.5,294.5313" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="335.5" y1="334.6641" y2="354.6641"/><polygon fill="#181818" points="331.5,344.6641,335.5,354.6641,339.5,344.6641,335.5,348.6641" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="131.75" x2="106" y1="170.2656" y2="170.2656"/><line style="stroke:#181818;stroke-width:1.0;" x1="106" x2="106" y1="170.2656" y2="192.2656"/><polygon fill="#181818" points="102,182.2656,106,192.2656,110,182.2656,106,186.2656" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="309.75" x2="335.5" y1="170.2656" y2="170.2656"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="335.5" y1="170.2656" y2="192.2656"/><polygon fill="#181818" points="331.5,182.2656,335.5,192.2656,339.5,182.2656,335.5,186.2656" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="106" x2="106" y1="280.5313" y2="406.7969"/><line style="stroke:#181818;stroke-width:1.0;" x1="106" x2="208.75" y1="406.7969" y2="406.7969"/><polygon fill="#181818" points="198.75,402.7969,208.75,406.7969,198.75,410.7969,202.75,406.7969" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="335.5" y1="388.7969" y2="406.7969"/><line style="stroke:#181818;stroke-width:1.0;" x1="335.5" x2="232.75" y1="406.7969" y2="406.7969"/><polygon fill="#181818" points="242.75,402.7969,232.75,406.7969,242.75,410.7969,238.75,406.7969" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="220.75" x2="220.75" y1="138.2656" y2="158.2656"/><polygon fill="#181818" points="216.75,148.2656,220.75,158.2656,224.75,148.2656,220.75,152.2656" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="220.75" x2="220.75" y1="418.7969" y2="438.7969"/><polygon fill="#181818" points="216.75,428.7969,220.75,438.7969,224.75,428.7969,220.75,432.7969" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="220.75" x2="220.75" y1="487.0625" y2="507.0625"/><polygon fill="#181818" points="216.75,497.0625,220.75,507.0625,224.75,497.0625,220.75,501.0625" style="stroke:#181818;stroke-width:1.0;"/><!--SRC=[LP0nJiH034NxEOMr3Kc3AD560cMXeMMvW4cSNSDaPl1u8k0qY6wvHYw6moB4DYxi_z__C_cPGqB14NeQi7Xze5TjFU_2I46Xiq7YN5OKTUis9SyTAiS0soGSTh29KQ6V3oEAKEFMjwXu5rWPFR-Jd4i9LGsK5J0bylEXSOu7g4eckQSKCskKj_Ckbg0cl88BkAv1znIWYeLh1x1kXu6xFGciDfXfINkQFu1_K_9ye5MpwBP4_TB9saTPaiYRl0en_61kR6SGVrQKpOPAHG3xaKFpxtm9EdzQMeO9XMsLZsmi4-rGUfFWH1racwttLTsSLFG48OwFOZNfZzGP-aYYqFFWJdyooVob1FOaeOwcoE9wCmczbELWhgmnkMy0]--></g></svg></div><p id="-jw8w5d_19">Remarquez plusieurs bonnes pratiques dans ce code :</p><ul class="list _bullet" id="-jw8w5d_20"><li class="list__item" id="-jw8w5d_21"><p id="-jw8w5d_24">Le <span class="control" id="-jw8w5d_25">seeding conditionnel</span>: <code class="code" id="-jw8w5d_26">if (userRepository.count() &gt; 0)</code> &eacute;vite de dupliquer les donn&eacute;es &agrave; chaque red&eacute;marrage.</p></li><li class="list__item" id="-jw8w5d_22"><p id="-jw8w5d_27">Les <span class="control" id="-jw8w5d_28">t&acirc;ches vari&eacute;es</span>: diff&eacute;rentes priorit&eacute;s, diff&eacute;rents tags, certaines en retard (<code class="code" id="-jw8w5d_29">minusDays</code>), certaines compl&eacute;t&eacute;es. Cela permet de tester tous les endpoints, y compris <code class="code" id="-jw8w5d_30">/overdue</code> et <code class="code" id="-jw8w5d_31">/stats</code>.</p></li><li class="list__item" id="-jw8w5d_23"><p id="-jw8w5d_32">La <span class="control" id="-jw8w5d_33">m&eacute;thode utilitaire</span> <code class="code" id="-jw8w5d_34">createTask</code>: &eacute;vite la duplication de code pour la cr&eacute;ation des t&acirc;ches.</p></li></ul></section><section class="chapter"><h3 id="exercice-7" data-toc="exercice-7">Exercice 7</h3><p id="-jw8w5d_35">Cr&eacute;ez le <code class="code" id="-jw8w5d_39">DataInitializer</code> pour votre application.</p><p id="-jw8w5d_36"><span class="control" id="-jw8w5d_40">Consignes :</span></p><ol class="list _decimal" id="-jw8w5d_37" type="1"><li class="list__item" id="-jw8w5d_41"><p id="-jw8w5d_45">Cr&eacute;ez la classe <code class="code" id="-jw8w5d_46">DataInitializer</code> dans le package <code class="code" id="-jw8w5d_47">config</code>.</p></li><li class="list__item" id="-jw8w5d_42"><p id="-jw8w5d_48">Impl&eacute;mentez <code class="code" id="-jw8w5d_49">CommandLineRunner</code> avec un seeding conditionnel.</p></li><li class="list__item" id="-jw8w5d_43"><p id="-jw8w5d_50">Ins&eacute;rez un utilisateur admin et au moins 8 t&acirc;ches vari&eacute;es.</p></li><li class="list__item" id="-jw8w5d_44"><p id="-jw8w5d_51">Testez : d&eacute;marrez l'application et v&eacute;rifiez dans MongoDB Compass que les donn&eacute;es sont pr&eacute;sentes. Red&eacute;marrez et v&eacute;rifiez qu'elles ne sont <span class="control" id="-jw8w5d_52">pas</span> dupliqu&eacute;es.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-7" data-toc="correction-exercice-7">Correction exercice 7</h4></div><div class="collapse__content"><p id="-jw8w5d_53">Reportez-vous au code complet de l'exemple pratique ci-dessus.</p><p id="-jw8w5d_54"><span class="control" id="-jw8w5d_57">V&eacute;rification :</span></p><ol class="list _decimal" id="-jw8w5d_55" type="1"><li class="list__item" id="-jw8w5d_58"><p id="-jw8w5d_62">Premier d&eacute;marrage : la console affiche &laquo; 8 t&acirc;ches de d&eacute;monstration cr&eacute;&eacute;es pour admin@doitnow.com &raquo;.</p></li><li class="list__item" id="-jw8w5d_59"><p id="-jw8w5d_63">MongoDB Compass montre 1 document dans <code class="code" id="-jw8w5d_64">users</code> et 8 dans <code class="code" id="-jw8w5d_65">tasks</code>.</p></li><li class="list__item" id="-jw8w5d_60"><p id="-jw8w5d_66">Deuxi&egrave;me d&eacute;marrage : la console affiche &laquo; Base d&eacute;j&agrave; initialis&eacute;e. Seeding ignor&eacute;. &raquo;</p></li><li class="list__item" id="-jw8w5d_61"><p id="-jw8w5d_67">MongoDB Compass montre toujours 1 document dans <code class="code" id="-jw8w5d_68">users</code> et 8 dans <code class="code" id="-jw8w5d_69">tasks</code> (pas de doublons).</p></li></ol></div></div></section></section></section><section class="chapter"><h2 id="gestion-de-duplicatekeyexception" data-toc="gestion-de-duplicatekeyexception">Gestion de <code class="code" id="-jw8w5d_75">DuplicateKeyException</code></h2><p id="-jw8w5d_71">Que se passe-t-il quand quelqu'un tente de s'inscrire avec un email d&eacute;j&agrave; utilis&eacute; ? Rappelez-vous : dans le module pr&eacute;c&eacute;dent, nous avons mis <code class="code" id="-jw8w5d_76">@Indexed(unique = true)</code> sur le champ <code class="code" id="-jw8w5d_77">email</code> de <code class="code" id="-jw8w5d_78">User</code>. Si MongoDB d&eacute;tecte un doublon, elle l&egrave;ve une <code class="code" id="-jw8w5d_79">DuplicateKeyException</code>. Sans traitement, le client re&ccedil;oit une erreur 500 avec une stacktrace incompr&eacute;hensible.</p><p id="-jw8w5d_72">C'est un probl&egrave;me classique en production : une erreur technique c&ocirc;t&eacute; serveur ne doit jamais &ecirc;tre expos&eacute;e telle quelle au client. Il faut la transformer en une r&eacute;ponse HTTP claire et exploitable.</p><section class="chapter"><h3 id="exemple-pratique-duplicate-key" data-toc="exemple-pratique-duplicate-key">Exemple pratique : g&eacute;rer les doublons</h3><p id="-jw8w5d_80">Ajoutons un handler dans notre <code class="code" id="-jw8w5d_85">GlobalExceptionHandler</code> existant :</p><div class="code-block" data-lang="java">
+import org.springframework.dao
+    .DuplicateKeyException;
+
+@ExceptionHandler(DuplicateKeyException.class)
+public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+        handleDuplicateKey(
+            DuplicateKeyException ex) {
+    Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
+    error.put(&quot;error&quot;, &quot;Conflit&quot;);
+    error.put(&quot;message&quot;,
+        &quot;Un enregistrement avec cette valeur &quot;
+        + &quot;unique existe déjà. Vérifiez que &quot;
+        + &quot;l'email n'est pas déjà utilisé.&quot;);
+    return ResponseEntity
+        .status(HttpStatus.CONFLICT)
+        .body(error);
+}
+</div><p id="-jw8w5d_82">R&eacute;sultat : au lieu d'une stacktrace 500, le client re&ccedil;oit une r&eacute;ponse propre <span class="control" id="-jw8w5d_86">409 Conflict</span>:</p><div class="code-block" data-lang="json">
+{
+  &quot;error&quot;: &quot;Conflit&quot;,
+  &quot;message&quot;: &quot;Un enregistrement avec cette valeur unique existe déjà. Vérifiez que l'email n'est pas déjà utilisé.&quot;
+}
+</div><p id="-jw8w5d_84">Le code HTTP <span class="control" id="-jw8w5d_87">409 Conflict</span> est le statut s&eacute;mantiquement correct pour indiquer que la requ&ecirc;te ne peut pas &ecirc;tre trait&eacute;e en raison d'un conflit avec l'&eacute;tat actuel de la ressource. C'est bien plus informatif qu'un 500 g&eacute;n&eacute;rique.</p></section><section class="chapter"><h3 id="exercice-8" data-toc="exercice-8">Exercice 8</h3><p id="-jw8w5d_88">Ajoutez la gestion des doublons dans votre application.</p><p id="-jw8w5d_89"><span class="control" id="-jw8w5d_92">Consignes :</span></p><ol class="list _decimal" id="-jw8w5d_90" type="1"><li class="list__item" id="-jw8w5d_93"><p id="-jw8w5d_96">Ajoutez le handler <code class="code" id="-jw8w5d_97">DuplicateKeyException</code> dans votre <code class="code" id="-jw8w5d_98">GlobalExceptionHandler</code>.</p></li><li class="list__item" id="-jw8w5d_94"><p id="-jw8w5d_99">Testez : tentez d'inscrire un utilisateur avec l'email <code class="code" id="-jw8w5d_100">admin@doitnow.com</code> (cr&eacute;&eacute; par le <code class="code" id="-jw8w5d_101">DataInitializer</code>) et v&eacute;rifiez que vous recevez une r&eacute;ponse 409 avec un message clair.</p></li><li class="list__item" id="-jw8w5d_95"><p id="-jw8w5d_102">V&eacute;rifiez que les autres erreurs (404, 400) fonctionnent toujours normalement.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-8" data-toc="correction-exercice-8">Correction exercice 8</h4></div><div class="collapse__content"><p id="-jw8w5d_103"><span class="control" id="-jw8w5d_109">Dans <code class="code" id="-jw8w5d_110">GlobalExceptionHandler.java</code>:</span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.exception;
+
+import org.springframework.dao
+    .DuplicateKeyException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation
+    .ExceptionHandler;
+import org.springframework.web.bind.annotation
+    .RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    // Handler existant pour 404
+    @ExceptionHandler(
+        ResourceNotFoundException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            handleNotFound(
+                ResourceNotFoundException ex) {
+        Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
+        error.put(&quot;error&quot;, &quot;Non trouvé&quot;);
+        error.put(&quot;message&quot;, ex.getMessage());
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(error);
+    }
+
+    // Nouveau handler pour 409
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt;
+            handleDuplicateKey(
+                DuplicateKeyException ex) {
+        Map&lt;String, String&gt; error = new HashMap&lt;&gt;();
+        error.put(&quot;error&quot;, &quot;Conflit&quot;);
+        error.put(&quot;message&quot;,
+            &quot;Un enregistrement avec cette valeur &quot;
+            + &quot;unique existe déjà. Vérifiez que &quot;
+            + &quot;l'email n'est pas déjà utilisé.&quot;);
+        return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(error);
+    }
+}
+</div><p id="-jw8w5d_105"><span class="control" id="-jw8w5d_111">Test avec Postman :</span></p><p id="-jw8w5d_106"><code class="code" id="-jw8w5d_112">POST /api/auth/register</code> avec le corps :</p><div class="code-block" data-lang="json">
+{
+  &quot;email&quot;: &quot;admin@doitnow.com&quot;,
+  &quot;password&quot;: &quot;test123&quot;
+}
+</div><p id="-jw8w5d_108">R&eacute;ponse attendue : <span class="control" id="-jw8w5d_113">409 Conflict</span> avec le message d'erreur.</p></div></div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jw8w5d_114">Votre application doit &ecirc;tre pr&ecirc;te pour une d&eacute;monstration compl&egrave;te devant le client. Il faut qu'elle d&eacute;marre avec des donn&eacute;es r&eacute;alistes et qu'elle g&egrave;re &eacute;l&eacute;gamment les cas d'erreur.</p><p id="-jw8w5d_115"><span class="control" id="-jw8w5d_118">Consignes :</span></p><ol class="list _decimal" id="-jw8w5d_116" type="1"><li class="list__item" id="-jw8w5d_119"><p id="-jw8w5d_123">Cr&eacute;ez un <code class="code" id="-jw8w5d_124">DataInitializer</code> qui ins&egrave;re deux utilisateurs (un admin et un utilisateur standard) avec au moins 5 t&acirc;ches chacun.</p></li><li class="list__item" id="-jw8w5d_120"><p id="-jw8w5d_125">Variez les priorit&eacute;s, les tags, les dates d'&eacute;ch&eacute;ance et les statuts (certaines compl&eacute;t&eacute;es, certaines en retard).</p></li><li class="list__item" id="-jw8w5d_121"><p id="-jw8w5d_126">Ajoutez la gestion de <code class="code" id="-jw8w5d_127">DuplicateKeyException</code> dans votre <code class="code" id="-jw8w5d_128">GlobalExceptionHandler</code>.</p></li><li class="list__item" id="-jw8w5d_122"><p id="-jw8w5d_129">Testez le sc&eacute;nario complet :</p><ul class="list _bullet" id="-jw8w5d_130"><li class="list__item" id="-jw8w5d_131"><p id="-jw8w5d_136">D&eacute;marrez l'application avec une base vide.</p></li><li class="list__item" id="-jw8w5d_132"><p id="-jw8w5d_137">V&eacute;rifiez dans MongoDB Compass que les 2 utilisateurs et les 10+ t&acirc;ches sont pr&eacute;sentes.</p></li><li class="list__item" id="-jw8w5d_133"><p id="-jw8w5d_138">Red&eacute;marrez : les donn&eacute;es ne doivent pas &ecirc;tre dupliqu&eacute;es.</p></li><li class="list__item" id="-jw8w5d_134"><p id="-jw8w5d_139">Tentez d'inscrire un utilisateur avec un email existant : 409.</p></li><li class="list__item" id="-jw8w5d_135"><p id="-jw8w5d_140">Connectez-vous avec chaque utilisateur et v&eacute;rifiez que chacun ne voit que ses propres t&acirc;ches.</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-jw8w5d_141">La correction &eacute;tend le <code class="code" id="-jw8w5d_144">DataInitializer</code> pour cr&eacute;er deux utilisateurs. Voici les ajouts par rapport &agrave; l'exercice 7 :</p><div class="code-block" data-lang="java">
+@Override
+public void run(String... args) {
+    if (userRepository.count() &gt; 0) {
+        System.out.println(
+            &quot;Base déjà initialisée.&quot;);
+        return;
+    }
+
+    // Utilisateur admin
+    User admin = new User();
+    admin.setEmail(&quot;admin@doitnow.com&quot;);
+    admin.setPassword(
+        passwordEncoder.encode(&quot;admin123&quot;));
+    admin = userRepository.save(admin);
+
+    // Utilisateur standard
+    User alice = new User();
+    alice.setEmail(&quot;alice@doitnow.com&quot;);
+    alice.setPassword(
+        passwordEncoder.encode(&quot;alice123&quot;));
+    alice = userRepository.save(alice);
+
+    // 5 tâches pour admin
+    List&lt;Task&gt; adminTasks = List.of(
+        createTask(&quot;Rapport Q3&quot;,
+            &quot;Chiffres de vente&quot;,
+            Priority.HIGH,
+            List.of(&quot;rapport&quot;, &quot;finance&quot;),
+            LocalDate.now().plusDays(7),
+            false, admin.getId()),
+        createTask(&quot;Réunion client&quot;,
+            &quot;Préparer les slides&quot;,
+            Priority.URGENT,
+            List.of(&quot;client&quot;),
+            LocalDate.now().plusDays(2),
+            false, admin.getId()),
+        createTask(&quot;Bug #42&quot;,
+            &quot;NullPointerException&quot;,
+            Priority.HIGH,
+            List.of(&quot;bug&quot;),
+            LocalDate.now().minusDays(1),
+            false, admin.getId()),
+        createTask(&quot;Déployer v2.1&quot;,
+            &quot;Checklist de déploiement&quot;,
+            Priority.HIGH,
+            List.of(&quot;production&quot;),
+            LocalDate.now().minusDays(3),
+            true, admin.getId()),
+        createTask(&quot;Code review&quot;,
+            &quot;3 PR en attente&quot;,
+            Priority.MEDIUM,
+            List.of(&quot;technique&quot;),
+            LocalDate.now().plusDays(1),
+            true, admin.getId())
+    );
+
+    // 5 tâches pour alice
+    List&lt;Task&gt; aliceTasks = List.of(
+        createTask(&quot;Documentation API&quot;,
+            &quot;Mettre à jour les endpoints&quot;,
+            Priority.MEDIUM,
+            List.of(&quot;docs&quot;, &quot;technique&quot;),
+            LocalDate.now().plusDays(14),
+            false, alice.getId()),
+        createTask(&quot;Tests unitaires&quot;,
+            &quot;Couverture &gt; 80%&quot;,
+            Priority.HIGH,
+            List.of(&quot;tests&quot;, &quot;qualité&quot;),
+            LocalDate.now().plusDays(5),
+            false, alice.getId()),
+        createTask(&quot;Team building&quot;,
+            &quot;Réserver le restaurant&quot;,
+            Priority.LOW,
+            List.of(&quot;équipe&quot;),
+            LocalDate.now().plusDays(30),
+            false, alice.getId()),
+        createTask(&quot;Formation Spring&quot;,
+            &quot;Module avancé&quot;,
+            Priority.MEDIUM,
+            List.of(&quot;formation&quot;),
+            LocalDate.now().plusDays(10),
+            true, alice.getId()),
+        createTask(&quot;Fournitures bureau&quot;,
+            &quot;Post-it et marqueurs&quot;,
+            Priority.LOW,
+            List.of(&quot;admin&quot;),
+            LocalDate.now().plusDays(20),
+            false, alice.getId())
+    );
+
+    taskRepository.saveAll(adminTasks);
+    taskRepository.saveAll(aliceTasks);
+    System.out.println(&quot;Données de démonstration &quot;
+        + &quot;créées pour 2 utilisateurs.&quot;);
+}
+</div><p id="-jw8w5d_143">Le handler <code class="code" id="-jw8w5d_145">DuplicateKeyException</code> est identique &agrave; celui de l'exercice 8.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jw8w5d_146">Dans cette partie, vous avez appris &agrave; pr&eacute;parer votre application pour un usage r&eacute;el. Le <code class="code" id="-jw8w5d_147">DataInitializer</code> avec <code class="code" id="-jw8w5d_148">CommandLineRunner</code> permet de pr&eacute;-remplir la base de donn&eacute;es au premier d&eacute;marrage, ce qui est indispensable en d&eacute;veloppement et utile pour les d&eacute;monstrations. Le seeding conditionnel garantit qu'on ne duplique jamais les donn&eacute;es. Et la gestion de <code class="code" id="-jw8w5d_149">DuplicateKeyException</code> transforme une erreur technique incompr&eacute;hensible en une r&eacute;ponse HTTP 409 claire et exploitable par le client. Votre application est maintenant v&eacute;ritablement &laquo; production-ready &raquo;.</p></section><div class="last-modified">24 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-03.html" class="navigation-links__prev">Pagination, Tri et Tableau de Bord Statistique</a><a href="module-08-98-tp.html" class="navigation-links__next">TP : Application DoItNow &laquo; Production-Ready &raquo;</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

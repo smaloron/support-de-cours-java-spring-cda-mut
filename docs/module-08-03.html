@@ -1,0 +1,253 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-29T18:01:34.995312"><title>Pagination, Tri et Tableau de Bord Statistique | CDA MUT Java Spring</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"pagination-et-tri-avec-spring-data","level":0,"title":"Pagination et tri avec Spring Data","anchor":"#pagination-et-tri-avec-spring-data"},{"id":"mongotemplate-et-agr-gations-le-tableau-de-bord","level":0,"title":"MongoTemplate et agrégations : le tableau de bord","anchor":"#mongotemplate-et-agr-gations-le-tableau-de-bord"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Pagination, Tri et Tableau de Bord Statistique | CDA MUT Java Spring"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA MUT Java Spring Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Pagination, Tri et Tableau de Bord Statistique | CDA MUT Java Spring"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-03.html#webpage",
+    "url": "writerside-documentation/module-08-03.html",
+    "name": "Pagination, Tri et Tableau de Bord Statistique | CDA MUT Java Spring",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA MUT Java Spring Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-03" data-main-title="Pagination, Tri et Tableau de Bord Statistique" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 : MongoDB Avancé -- Modélisation, Requêtes et Données Réelles"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA MUT Java Spring  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-03" id="module-08-03.md">Pagination, Tri et Tableau de Bord Statistique</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jw9j4w_8">Votre application retourne maintenant des donn&eacute;es enrichies, filtr&eacute;es par utilisateur, avec des dates de tra&ccedil;abilit&eacute; et un moteur de recherche. Mais elle a encore un d&eacute;faut invisible qui deviendrait catastrophique en production : tous les endpoints retournent des listes brutes, sans limite de taille.</p><p id="-jw9j4w_9">Imaginez une biblioth&egrave;que. Vous demandez au biblioth&eacute;caire &laquo; Montrez- moi vos livres de cuisine &raquo;. Au lieu de vous les montrer par &eacute;tag&egrave;re de 10, il d&eacute;verse les 500 livres d'un coup sur votre table. C'est exactement ce que fait notre API si un utilisateur a 50 000 t&acirc;ches : elle retourne un JSON de plusieurs m&eacute;gaoctets, lent &agrave; transmettre, co&ucirc;teux en m&eacute;moire, et inutilisable c&ocirc;t&eacute; client. La pagination r&eacute;sout ce probl&egrave;me, et <code class="code" id="-jw9j4w_10">MongoTemplate</code> nous ouvrira la porte des agr&eacute;gations pour construire un tableau de bord statistique.</p></section><section class="chapter"><h2 id="pagination-et-tri-avec-spring-data" data-toc="pagination-et-tri-avec-spring-data">Pagination et tri avec Spring Data</h2><p id="-jw9j4w_11">Avez-vous d&eacute;j&agrave; navigu&eacute; sur un site e-commerce avec des milliers de produits ? Vous ne les voyez jamais tous d'un coup : ils sont affich&eacute;s par pages de 20 ou 50, avec la possibilit&eacute; de trier par prix, par popularit&eacute; ou par date. C'est exactement le m&eacute;canisme de pagination que nous allons impl&eacute;menter.</p><p id="-jw9j4w_12">Spring Data fournit trois &eacute;l&eacute;ments cl&eacute;s pour la pagination :</p><ul class="list _bullet" id="-jw9j4w_13"><li class="list__item" id="-jw9j4w_19"><p id="-jw9j4w_22"><span class="control" id="-jw9j4w_23"><code class="code" id="-jw9j4w_24">Pageable</code></span>: un objet qui d&eacute;crit la page demand&eacute;e (num&eacute;ro de page, taille, crit&egrave;re de tri).</p></li><li class="list__item" id="-jw9j4w_20"><p id="-jw9j4w_25"><span class="control" id="-jw9j4w_26"><code class="code" id="-jw9j4w_28">PageRequest</code></span>: une impl&eacute;mentation concr&egrave;te de <code class="code" id="-jw9j4w_27">Pageable</code> qu'on cr&eacute;e facilement dans le code.</p></li><li class="list__item" id="-jw9j4w_21"><p id="-jw9j4w_29"><span class="control" id="-jw9j4w_30"><code class="code" id="-jw9j4w_31">Page&lt;T&gt;</code></span>: le r&eacute;sultat pagin&eacute;, qui contient &agrave; la fois les donn&eacute;es et les m&eacute;tadonn&eacute;es de pagination.</p></li></ul><p id="-jw9j4w_14">Voici la structure d'une r&eacute;ponse <code class="code" id="-jw9j4w_32">Page&lt;T&gt;</code>:</p><div class="code-block" data-lang="json">
+{
+  &quot;content&quot;: [],
+  &quot;totalElements&quot;: 47,
+  &quot;totalPages&quot;: 5,
+  &quot;number&quot;: 0,
+  &quot;size&quot;: 10,
+  &quot;first&quot;: true,
+  &quot;last&quot;: false
+}
+</div><p id="-jw9j4w_16">Le champ <code class="code" id="-jw9j4w_33">content</code> contient les t&acirc;ches de la page demand&eacute;e. <code class="code" id="-jw9j4w_34">totalElements</code> indique le nombre total de t&acirc;ches, <code class="code" id="-jw9j4w_35">totalPages</code> le nombre de pages, et <code class="code" id="-jw9j4w_36">number</code> le num&eacute;ro de la page actuelle (index&eacute; &agrave; partir de 0). Le client dispose ainsi de toutes les informations pour afficher une barre de navigation.</p><section class="chapter"><h3 id="exemple-pratique-pagination" data-toc="exemple-pratique-pagination">Exemple pratique : paginer les t&acirc;ches</h3><p id="-jw9j4w_37"><span class="control" id="-jw9j4w_50">Modification de <code class="code" id="-jw9j4w_51">TaskRepository.java</code>:</span></p><p id="-jw9j4w_38">Il suffit d'ajouter un param&egrave;tre <code class="code" id="-jw9j4w_52">Pageable</code> aux m&eacute;thodes existantes et de changer le type de retour en <code class="code" id="-jw9j4w_53">Page&lt;Task&gt;</code>:</p><div class="code-block" data-lang="java">
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    // Version paginée de findByUserId
+    Page&lt;Task&gt; findByUserId(
+        String userId, Pageable pageable
+    );
+
+    // Version paginée de la recherche
+    @Query(&quot;{ 'userId': ?0, $or: [ &quot;
+         + &quot;{ 'title': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } }, &quot;
+         + &quot;{ 'description': &quot;
+         + &quot;{ $regex: ?1, $options: 'i' } } &quot;
+         + &quot;] }&quot;)
+    Page&lt;Task&gt; searchTasks(
+        String userId,
+        String keyword,
+        Pageable pageable
+    );
+
+    // Les versions non paginées restent
+    // disponibles pour d'autres usages
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+}
+</div><aside class="prompt" data-type="note" data-title="" id="-jw9j4w_40"><p>Spring Data permet d'avoir les deux versions d'une m&ecirc;me m&eacute;thode (avec et sans <code class="code" id="-jw9j4w_54">Pageable</code>). Il distingue les signatures gr&acirc;ce aux param&egrave;tres. Vous pouvez donc garder les versions <code class="code" id="-jw9j4w_55">List</code> pour les cas o&ugrave; la pagination n'est pas n&eacute;cessaire.</p></aside><p id="-jw9j4w_41"><span class="control" id="-jw9j4w_56">Modification de <code class="code" id="-jw9j4w_57">TaskService.java</code>:</span></p><div class="code-block" data-lang="java">
+public Page&lt;Task&gt; getAllTasks(
+        int page, int size,
+        String sortBy, String direction) {
+    Sort sort = direction.equalsIgnoreCase(&quot;desc&quot;)
+            ? Sort.by(sortBy).descending()
+            : Sort.by(sortBy).ascending();
+    Pageable pageable =
+        PageRequest.of(page, size, sort);
+    return taskRepository.findByUserId(
+        getCurrentUserId(), pageable);
+}
+
+public Page&lt;Task&gt; searchTasks(
+        String keyword, int page, int size) {
+    Pageable pageable = PageRequest.of(
+        page, size,
+        Sort.by(&quot;createdAt&quot;).descending());
+    return taskRepository.searchTasks(
+        getCurrentUserId(), keyword, pageable);
+}
+</div><p id="-jw9j4w_43">La classe <code class="code" id="-jw9j4w_58">Sort</code> permet de d&eacute;finir le crit&egrave;re de tri. On peut trier par n'importe quel champ du document (<code class="code" id="-jw9j4w_59">createdAt</code>, <code class="code" id="-jw9j4w_60">dueDate</code>, <code class="code" id="-jw9j4w_61">priority</code>, <code class="code" id="-jw9j4w_62">title</code>, etc.) en ordre croissant ou d&eacute;croissant.</p><p id="-jw9j4w_44"><span class="control" id="-jw9j4w_63">Modification de <code class="code" id="-jw9j4w_64">TaskController.java</code>:</span></p><div class="code-block" data-lang="java">
+@GetMapping
+public Page&lt;Task&gt; getTasks(
+        @RequestParam(defaultValue = &quot;0&quot;)
+            int page,
+        @RequestParam(defaultValue = &quot;10&quot;)
+            int size,
+        @RequestParam(defaultValue = &quot;createdAt&quot;)
+            String sortBy,
+        @RequestParam(defaultValue = &quot;desc&quot;)
+            String direction) {
+    return taskService.getAllTasks(
+        page, size, sortBy, direction);
+}
+
+@GetMapping(&quot;/search&quot;)
+public Page&lt;Task&gt; searchTasks(
+        @RequestParam String q,
+        @RequestParam(defaultValue = &quot;0&quot;)
+            int page,
+        @RequestParam(defaultValue = &quot;10&quot;)
+            int size) {
+    return taskService.searchTasks(
+        q, page, size);
+}
+</div><p id="-jw9j4w_46">Les valeurs par d&eacute;faut (<code class="code" id="-jw9j4w_65">defaultValue</code>) garantissent que l'endpoint fonctionne m&ecirc;me si le client n'envoie pas tous les param&egrave;tres. Par d&eacute;faut, on retourne la premi&egrave;re page de 10 &eacute;l&eacute;ments, tri&eacute;e par date de cr&eacute;ation d&eacute;croissante (les plus r&eacute;centes d'abord).</p><p id="-jw9j4w_47">Voici quelques exemples de requ&ecirc;tes avec Postman :</p><ul class="list _bullet" id="-jw9j4w_48"><li class="list__item" id="-jw9j4w_66"><p id="-jw9j4w_70"><code class="code" id="-jw9j4w_71">GET /api/tasks?page=0&amp;size=5</code>: les 5 premi&egrave;res t&acirc;ches.</p></li><li class="list__item" id="-jw9j4w_67"><p id="-jw9j4w_72"><code class="code" id="-jw9j4w_73">GET /api/tasks?page=1&amp;size=5</code>: les t&acirc;ches 6 &agrave; 10.</p></li><li class="list__item" id="-jw9j4w_68"><p id="-jw9j4w_74"><code class="code" id="-jw9j4w_75">GET /api/tasks?page=0&amp;size=5&amp;sortBy=dueDate&amp;direction=asc</code>: les 5 premi&egrave;res, tri&eacute;es par &eacute;ch&eacute;ance croissante.</p></li><li class="list__item" id="-jw9j4w_69"><p id="-jw9j4w_76"><code class="code" id="-jw9j4w_77">GET /api/tasks/search?q=rapport&amp;page=0&amp;size=10</code>: recherche pagin&eacute;e sur le mot &laquo; rapport &raquo;.</p></li></ul><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="555px" preserveAspectRatio="none" style="width:1055px;height:555px;background:#FFFFFF;" version="1.1" viewBox="0 0 1055 555" width="1055px" zoomAndPan="magnify"><defs/><g><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="28" x2="28" y1="81.4883" y2="474.8359"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="252" x2="252" y1="81.4883" y2="474.8359"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="507" x2="507" y1="81.4883" y2="474.8359"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="729.5" x2="729.5" y1="81.4883" y2="474.8359"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="1018" x2="1018" y1="81.4883" y2="474.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="5" y="78.5352">Client</text><ellipse cx="28" cy="13.5" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M28,21.5 L28,48.5 M15,29.5 L41,29.5 M28,48.5 L15,63.5 M28,48.5 L41,63.5 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="5" y="487.3711">Client</text><ellipse cx="28" cy="498.8242" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M28,506.8242 L28,533.8242 M15,514.8242 L41,514.8242 M28,533.8242 L15,548.8242 M28,533.8242 L41,548.8242 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="194" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="201" y="70.5352">TaskController</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="194" y="473.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="201" y="494.3711">TaskController</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="94" x="460" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80" x="467" y="70.5352">TaskService</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="94" x="460" y="473.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80" x="467" y="494.3711">TaskService</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="670.5" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="105" x="677.5" y="70.5352">TaskRepository</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="670.5" y="473.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="105" x="677.5" y="494.3711">TaskRepository</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="982" y="78.5352">MongoDB</text><path d="M1000,29 C1000,19 1018,19 1018,19 C1018,19 1036,19 1036,29 L1036,55 C1036,65 1018,65 1018,65 C1018,65 1000,65 1000,55 L1000,29 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M1000,29 C1000,39 1018,39 1018,39 C1018,39 1036,39 1036,29 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="982" y="487.3711">MongoDB</text><path d="M1000,500.3242 C1000,490.3242 1018,490.3242 1018,490.3242 C1018,490.3242 1036,490.3242 1036,500.3242 L1036,526.3242 C1036,536.3242 1018,536.3242 1018,536.3242 C1018,536.3242 1000,536.3242 1000,526.3242 L1000,500.3242 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M1000,500.3242 C1000,510.3242 1018,510.3242 1018,510.3242 C1018,510.3242 1036,510.3242 1036,500.3242 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><polygon fill="#181818" points="240,108.7988,250,112.7988,240,116.7988,244,112.7988" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="28" x2="246" y1="112.7988" y2="112.7988"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="200" x="40" y="108.0566">GET /api/tasks?page=1&amp;size=5</text><polygon fill="#181818" points="495,138.1094,505,142.1094,495,146.1094,499,142.1094" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="252" x2="501" y1="142.1094" y2="142.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="231" x="264" y="137.3672">getAllTasks(1, 5, "createdAt", "desc")</text><line style="stroke:#181818;stroke-width:1.0;" x1="507" x2="549" y1="171.4199" y2="171.4199"/><line style="stroke:#181818;stroke-width:1.0;" x1="549" x2="549" y1="171.4199" y2="184.4199"/><line style="stroke:#181818;stroke-width:1.0;" x1="508" x2="549" y1="184.4199" y2="184.4199"/><polygon fill="#181818" points="518,180.4199,508,184.4199,518,188.4199,514,184.4199" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="209" x="514" y="166.6777">Cr&#233;e PageRequest(1, 5, Sort.desc)</text><polygon fill="#181818" points="718,209.7305,728,213.7305,718,217.7305,722,213.7305" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="507" x2="724" y1="213.7305" y2="213.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="190" x="523.5" y="208.9883">findByUserId(userId, pageable)</text><polygon fill="#181818" points="1006,239.041,1016,243.041,1006,247.041,1010,243.041" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="730" x2="1012" y1="243.041" y2="243.041"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="264" x="742" y="238.2988">db.tasks.find({userId: "..."}).skip(5).limit(5)</text><polygon fill="#181818" points="741,268.3516,731,272.3516,741,276.3516,737,272.3516" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="735" x2="1017" y1="272.3516" y2="272.3516"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="82" x="833" y="267.6094">5 documents</text><polygon fill="#181818" points="518,297.6621,508,301.6621,518,305.6621,514,301.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="512" x2="729" y1="301.6621" y2="301.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="79" x="579" y="296.9199">Page&lt;Task&gt;</text><path d="M512,314.6621 L512,400.6621 L667,400.6621 L667,324.6621 L657,314.6621 L512,314.6621 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M657,314.6621 L657,324.6621 L667,324.6621 L657,314.6621 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="93" x="543" y="332.2305">Page contient :</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125" x="527" y="347.541">- content (5 t&#226;ches)</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="122" x="528.5" y="362.8516">- totalElements: 47</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="101" x="539" y="378.1621">- totalPages: 10</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="76" x="551.5" y="393.4727">- number: 1</text><polygon fill="#181818" points="263,423.5254,253,427.5254,263,431.5254,259,427.5254" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="257" x2="506" y1="427.5254" y2="427.5254"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="79" x="340" y="422.7832">Page&lt;Task&gt;</text><polygon fill="#181818" points="39,452.8359,29,456.8359,39,460.8359,35,456.8359" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="33" x2="251" y1="456.8359" y2="456.8359"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="141" x="69.5" y="452.0938">200 OK + JSON pagin&#233;</text><!--SRC=[PP7DRjD04CVl-nGZ7ofR96w2i92ijgXngWeG5DdXncMpdhYhR7RTtJ6Y85w6MvyZByQiOogaNhoU__pcE-orxQMN1sXn9mT36_n1rqPtze2MGF47lH1IaVDG6SssO9wqqhra8Dd8iA-S9U-CGP-0352z91hqtxN2qTsyTDVOkw2vnED8rAAL9BSo82IVdEtSUZNgwvKGfnvWVWKLb71xiu5psUjpuYpXNIyxl5oU1VqJBmjHHQfXgaCUoSH28LtEe9X1eZnAmlQQ4ZPQ32h9HFEFh_pn2U4B9wlnOS10KrJZFEKHdjYQsPssxUhnQq3_las7yPb1x4Dk3MQYZjnwnM2xpSScynYH_ZgX9IHvdYU_ippiTPyMMMxqGHF_20wQJpKAQ9qQua52J3Xr6VkxY4DT2Ui8mUlkdi3jdfsW-2xZjiflTZvQqKWBeECVTOyXYp8vakR6u9Y-X3TldyMOWvNb8YfsE6pHinL7dxR_NmVLIJmTfuJNYmNSVOHNyA6v-npNeUtnIVm5]--></g></svg></div></section><section class="chapter"><h3 id="exercice-5" data-toc="exercice-5">Exercice 5</h3><p id="-jw9j4w_78">Pagin&eacute;z toutes les listes de votre application.</p><p id="-jw9j4w_79"><span class="control" id="-jw9j4w_82">Consignes :</span></p><ol class="list _decimal" id="-jw9j4w_80" type="1"><li class="list__item" id="-jw9j4w_83"><p id="-jw9j4w_87">Modifiez <code class="code" id="-jw9j4w_88">TaskRepository</code> pour ajouter des versions pagin&eacute;es de <code class="code" id="-jw9j4w_89">findByUserId</code> et <code class="code" id="-jw9j4w_90">searchTasks</code>.</p></li><li class="list__item" id="-jw9j4w_84"><p id="-jw9j4w_91">Modifiez <code class="code" id="-jw9j4w_92">TaskService</code> pour accepter les param&egrave;tres de pagination (<code class="code" id="-jw9j4w_93">page</code>, <code class="code" id="-jw9j4w_94">size</code>, <code class="code" id="-jw9j4w_95">sortBy</code>, <code class="code" id="-jw9j4w_96">direction</code>).</p></li><li class="list__item" id="-jw9j4w_85"><p id="-jw9j4w_97">Modifiez <code class="code" id="-jw9j4w_98">TaskController</code> pour exposer les param&egrave;tres <code class="code" id="-jw9j4w_99">page</code>, <code class="code" id="-jw9j4w_100">size</code>, <code class="code" id="-jw9j4w_101">sortBy</code> et <code class="code" id="-jw9j4w_102">direction</code> avec des valeurs par d&eacute;faut.</p></li><li class="list__item" id="-jw9j4w_86"><p id="-jw9j4w_103">Testez avec Postman en cr&eacute;ant au moins 15 t&acirc;ches, puis en naviguant entre les pages.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-5" data-toc="correction-exercice-5">Correction exercice 5</h4></div><div class="collapse__content"><p id="-jw9j4w_104">Reportez-vous aux exemples pratiques ci-dessus pour le code complet. Les points cl&eacute;s de la correction sont :</p><ul class="list _bullet" id="-jw9j4w_105"><li class="list__item" id="-jw9j4w_108"><p id="-jw9j4w_111">Ajout de <code class="code" id="-jw9j4w_112">Page&lt;Task&gt; findByUserId(String userId, Pageable pageable)</code> dans le repository.</p></li><li class="list__item" id="-jw9j4w_109"><p id="-jw9j4w_113">Construction du <code class="code" id="-jw9j4w_114">Pageable</code> via <code class="code" id="-jw9j4w_115">PageRequest.of(page, size, sort)</code> dans le service.</p></li><li class="list__item" id="-jw9j4w_110"><p id="-jw9j4w_116">Exposition des param&egrave;tres <code class="code" id="-jw9j4w_117">page</code>, <code class="code" id="-jw9j4w_118">size</code>, <code class="code" id="-jw9j4w_119">sortBy</code> et <code class="code" id="-jw9j4w_120">direction</code> avec <code class="code" id="-jw9j4w_121">@RequestParam(defaultValue = ...)</code> dans le controller.</p></li></ul><p id="-jw9j4w_106"><span class="control" id="-jw9j4w_122">V&eacute;rification :</span> avec 15 t&acirc;ches et <code class="code" id="-jw9j4w_123">size=5</code>, vous devez obtenir 3 pages (<code class="code" id="-jw9j4w_124">totalPages: 3</code>). La page 0 contient les 5 premi&egrave;res, la page 2 les 5 derni&egrave;res. Le champ <code class="code" id="-jw9j4w_125">last</code> doit &ecirc;tre <code class="code" id="-jw9j4w_126">true</code> sur la page 2.</p></div></div></section></section></section><section class="chapter"><h2 id="mongotemplate-et-agr-gations-le-tableau-de-bord" data-toc="mongotemplate-et-agr-gations-le-tableau-de-bord"><code class="code" id="-jw9j4w_135">MongoTemplate</code> et agr&eacute;gations : le tableau de bord</h2><p id="-jw9j4w_128">Les query methods et <code class="code" id="-jw9j4w_136">@Query</code> couvrent la majorit&eacute; des besoins de lecture. Mais comment calculer des statistiques agr&eacute;g&eacute;es, comme le nombre de t&acirc;ches par priorit&eacute; ou le taux de compl&eacute;tion ? C'est le territoire de <code class="code" id="-jw9j4w_137">MongoTemplate</code> et du <span class="control" id="-jw9j4w_138">pipeline d'agr&eacute;gation</span> de MongoDB.</p><p id="-jw9j4w_129">Si <code class="code" id="-jw9j4w_139">MongoRepository</code> est un robot de cuisine avec des boutons pr&eacute;-programm&eacute;s (mixer, p&eacute;trir, hacher), <code class="code" id="-jw9j4w_140">MongoTemplate</code> est un couteau de chef : il demande plus de ma&icirc;trise, mais il peut tout faire.</p><p id="-jw9j4w_130">Le pipeline d'agr&eacute;gation de MongoDB fonctionne comme une cha&icirc;ne de montage en trois &eacute;tapes :</p><ol class="list _decimal" id="-jw9j4w_131" type="1"><li class="list__item" id="-jw9j4w_141"><p id="-jw9j4w_144"><span class="control" id="-jw9j4w_145"><code class="code" id="-jw9j4w_147">match</code></span>: filtrer les documents (&eacute;quivalent d'un <code class="code" id="-jw9j4w_146">WHERE</code> en SQL).</p></li><li class="list__item" id="-jw9j4w_142"><p id="-jw9j4w_148"><span class="control" id="-jw9j4w_149"><code class="code" id="-jw9j4w_151">group</code></span>: regrouper les documents par un crit&egrave;re et calculer des valeurs agr&eacute;g&eacute;es (&eacute;quivalent d'un <code class="code" id="-jw9j4w_150">GROUP BY</code>).</p></li><li class="list__item" id="-jw9j4w_143"><p id="-jw9j4w_152"><span class="control" id="-jw9j4w_153"><code class="code" id="-jw9j4w_155">project</code></span>: reformater le r&eacute;sultat (&eacute;quivalent d'un <code class="code" id="-jw9j4w_154">SELECT</code>).</p></li></ol><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="600px" preserveAspectRatio="none" style="width:216px;height:600px;background:#FFFFFF;" version="1.1" viewBox="0 0 216 600" width="216px" zoomAndPan="magnify"><defs/><g><!--entity Input--><g id="elem_Input"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="163" x="27" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108" x="54.5" y="30.5352">Collection tasks</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="37" y="47.0234">(tous les documents)</text></g><!--entity Match--><g id="elem_Match"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="203" x="7" y="119.97"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="44" x="86.5" y="143.5052">match</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="183" x="17" y="159.9934">filtre: userId = \"user001\"</text></g><!--entity Group--><g id="elem_Group"><rect fill="#F1F1F1" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="106" x="55.5" y="232.95"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="42" x="87.5" y="256.4852">group</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81" x="68" y="272.9734">par: priority</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="65.5" y="289.4617">calcul: count</text></g><!--entity Project--><g id="elem_Project"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="187" x="15" y="362.41"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="50" x="83.5" y="385.9452">project</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="167" x="25" y="402.4334">r&#233;sultat: {priority, count}</text></g><!--entity Output--><g id="elem_Output"><rect fill="#F1F1F1" height="118.9297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="115" x="51" y="475.39"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="55" x="81" y="498.9252">R&#233;sultat</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="5" x="106" y="515.4134">[</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="65" x="80" y="531.9017">{HIGH: 3},</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="69" y="548.39">{MEDIUM: 6},</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="57" x="84" y="564.8783">{LOW: 2}</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="5" x="106" y="581.3666">]</text></g><!--link Input to Match--><g id="link_Input_Match"><path d="M108.5,60.22 C108.5,78.02 108.5,95.62 108.5,113.48 " fill="none" id="Input-to-Match" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="108.5,119.48,112.5,110.48,108.5,114.48,104.5,110.48,108.5,119.48" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Match to Group--><g id="link_Match_Group"><path d="M108.5,173.33 C108.5,190.72 108.5,207.84 108.5,226.71 " fill="none" id="Match-to-Group" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="108.5,232.71,112.5,223.71,108.5,227.71,104.5,223.71,108.5,232.71" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Group to Project--><g id="link_Group_Project"><path d="M108.5,302.85 C108.5,321.7 108.5,338.73 108.5,356.07 " fill="none" id="Group-to-Project" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="108.5,362.07,112.5,353.07,108.5,357.07,104.5,353.07,108.5,362.07" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Project to Output--><g id="link_Project_Output"><path d="M108.5,415.64 C108.5,432.14 108.5,448.25 108.5,468.9 " fill="none" id="Project-to-Output" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="108.5,474.9,112.5,465.9,108.5,469.9,104.5,465.9,108.5,474.9" style="stroke:#181818;stroke-width:1.0;"/></g><!--SRC=[LP31IiGm48Rl-nH3JrfsOLNm450GbTs2PKKK3yP3IBCrRZefoGIKfG_aS_XYDcaBzZB9Fyptyy_uWyPMED50fVOY67fMNtHZT8sDGWBP5-KM2wSa2QoDWkpM6jChRH58-8FdU48sU33AGsLbY9m_pK1uAB0DD8Fpl14aF_ASuruRSef1yCeL5Lm1p-9tlJxZMQBBE3c7QsT36-4-CeFMQUiqVNEKmiXW64WRa1AyYPDpk7NsizSHTxy_ljzL48FZvB8Sw2xXZyFiVuEdYU7unX7Wk2qsMmONtJAfylwkU2aPN8xwOVVAuBpZ-9uCTu7IBT99OBMw7jTBDUaXSQf9Jn76D_L6bpy0]--></g></svg></div><section class="chapter"><h3 id="exemple-pratique-tableau-de-bord" data-toc="exemple-pratique-tableau-de-bord">Exemple pratique : construire le tableau de bord</h3><p id="-jw9j4w_156">Commen&ccedil;ons par cr&eacute;er le DTO qui portera les statistiques :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.dto;
+
+import lombok.Data;
+import java.util.Map;
+
+@Data
+public class TaskStats {
+    private long total;
+    private long completed;
+    private long pending;
+    private long overdue;
+    private double completionRate;
+    private Map&lt;String, Long&gt; tasksByPriority;
+}
+</div><p id="-jw9j4w_158">Puis cr&eacute;ons le service qui calcule ces statistiques avec <code class="code" id="-jw9j4w_164">MongoTemplate</code>:</p><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.dto.TaskStats;
+import com.example.doitnow.model.Task;
+import org.springframework.data.mongodb.core
+    .MongoTemplate;
+import org.springframework.data.mongodb.core
+    .aggregation.*;
+import org.springframework.data.mongodb.core.query
+    .Criteria;
+import org.springframework.data.mongodb.core.query
+    .Query;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+
+@Service
+public class TaskStatsService {
+
+    private final MongoTemplate mongoTemplate;
+
+    public TaskStatsService(
+            MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
+
+    public TaskStats getStatsForUser(String userId) {
+        TaskStats stats = new TaskStats();
+
+        // Compter le total
+        Query baseQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId));
+        long total = mongoTemplate
+            .count(baseQuery, Task.class);
+        stats.setTotal(total);
+
+        // Compter les tâches complétées
+        Query completedQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId)
+                .and(&quot;completed&quot;).is(true));
+        long completed = mongoTemplate
+            .count(completedQuery, Task.class);
+        stats.setCompleted(completed);
+        stats.setPending(total - completed);
+
+        // Compter les tâches en retard
+        Query overdueQuery = new Query(
+            Criteria.where(&quot;userId&quot;).is(userId)
+                .and(&quot;completed&quot;).is(false)
+                .and(&quot;dueDate&quot;)
+                .lt(LocalDate.now()));
+        stats.setOverdue(mongoTemplate
+            .count(overdueQuery, Task.class));
+
+        // Taux de complétion
+        stats.setCompletionRate(total &gt; 0
+            ? Math.round(
+                (double) completed / total
+                * 10000.0) / 100.0
+            : 0);
+
+        // Agrégation : répartition par priorité
+        Aggregation aggByPriority =
+            Aggregation.newAggregation(
+                Aggregation.match(
+                    Criteria.where(&quot;userId&quot;)
+                        .is(userId)),
+                Aggregation.group(&quot;priority&quot;)
+                    .count().as(&quot;count&quot;),
+                Aggregation.project(&quot;count&quot;)
+                    .and(&quot;_id&quot;).as(&quot;priority&quot;)
+            );
+
+        AggregationResults&lt;org.bson.Document&gt;
+            results = mongoTemplate.aggregate(
+                aggByPriority,
+                &quot;tasks&quot;,
+                org.bson.Document.class);
+
+        Map&lt;String, Long&gt; tasksByPriority =
+            new HashMap&lt;&gt;();
+        for (org.bson.Document doc
+                : results.getMappedResults()) {
+            tasksByPriority.put(
+                doc.getString(&quot;priority&quot;),
+                doc.get(&quot;count&quot;, Number.class)
+                    .longValue());
+        }
+        stats.setTasksByPriority(tasksByPriority);
+
+        return stats;
+    }
+}
+</div><p id="-jw9j4w_160">Enfin, ajoutons l'endpoint dans le controller. Comme le controller a besoin d'acc&eacute;der au <code class="code" id="-jw9j4w_165">userId</code>, nous extrayons la m&eacute;thode utilitaire :</p><div class="code-block" data-lang="java">
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+    private final TaskStatsService taskStatsService;
+
+    public TaskController(
+            TaskService taskService,
+            TaskStatsService taskStatsService) {
+        this.taskService = taskService;
+        this.taskStatsService = taskStatsService;
+    }
+
+    // ... autres endpoints ...
+
+    @GetMapping(&quot;/stats&quot;)
+    public TaskStats getStats() {
+        Authentication auth = SecurityContextHolder
+            .getContext().getAuthentication();
+        User user = (User) auth.getPrincipal();
+        return taskStatsService
+            .getStatsForUser(user.getId());
+    }
+}
+</div><p id="-jw9j4w_162">La r&eacute;ponse JSON ressemblera &agrave; ceci :</p><div class="code-block" data-lang="json">
+{
+  &quot;total&quot;: 12,
+  &quot;completed&quot;: 5,
+  &quot;pending&quot;: 7,
+  &quot;overdue&quot;: 2,
+  &quot;completionRate&quot;: 41.67,
+  &quot;tasksByPriority&quot;: {
+    &quot;HIGH&quot;: 3,
+    &quot;MEDIUM&quot;: 6,
+    &quot;LOW&quot;: 2,
+    &quot;URGENT&quot;: 1
+  }
+}
+</div></section><section class="chapter"><h3 id="exercice-6" data-toc="exercice-6">Exercice 6</h3><p id="-jw9j4w_166">Construisez le tableau de bord statistique de votre application.</p><p id="-jw9j4w_167"><span class="control" id="-jw9j4w_170">Consignes :</span></p><ol class="list _decimal" id="-jw9j4w_168" type="1"><li class="list__item" id="-jw9j4w_171"><p id="-jw9j4w_175">Cr&eacute;ez la classe <code class="code" id="-jw9j4w_176">TaskStats</code> (DTO) dans le package <code class="code" id="-jw9j4w_177">dto</code>.</p></li><li class="list__item" id="-jw9j4w_172"><p id="-jw9j4w_178">Cr&eacute;ez <code class="code" id="-jw9j4w_179">TaskStatsService</code> en utilisant <code class="code" id="-jw9j4w_180">MongoTemplate</code> pour calculer les statistiques : total, compl&eacute;t&eacute;es, en attente, en retard, taux de compl&eacute;tion et r&eacute;partition par priorit&eacute;.</p></li><li class="list__item" id="-jw9j4w_173"><p id="-jw9j4w_181">Ajoutez l'endpoint <code class="code" id="-jw9j4w_182">GET /api/tasks/stats</code> dans <code class="code" id="-jw9j4w_183">TaskController</code>.</p></li><li class="list__item" id="-jw9j4w_174"><p id="-jw9j4w_184">Testez : cr&eacute;ez des t&acirc;ches vari&eacute;es (diff&eacute;rentes priorit&eacute;s, certaines compl&eacute;t&eacute;es, certaines en retard) et v&eacute;rifiez que les statistiques sont correctes.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-6" data-toc="correction-exercice-6">Correction exercice 6</h4></div><div class="collapse__content"><p id="-jw9j4w_185">Reportez-vous au code complet de l'exemple pratique ci-dessus. Les points cl&eacute;s sont :</p><ul class="list _bullet" id="-jw9j4w_186"><li class="list__item" id="-jw9j4w_188"><p id="-jw9j4w_192">Le DTO <code class="code" id="-jw9j4w_193">TaskStats</code> centralise toutes les statistiques dans un objet simple.</p></li><li class="list__item" id="-jw9j4w_189"><p id="-jw9j4w_194"><code class="code" id="-jw9j4w_195">MongoTemplate.count()</code> permet de compter les documents correspondant &agrave; un crit&egrave;re.</p></li><li class="list__item" id="-jw9j4w_190"><p id="-jw9j4w_196"><code class="code" id="-jw9j4w_197">Aggregation.newAggregation()</code> construit le pipeline d'agr&eacute;gation avec les &eacute;tapes <code class="code" id="-jw9j4w_198">match</code>, <code class="code" id="-jw9j4w_199">group</code> et <code class="code" id="-jw9j4w_200">project</code>.</p></li><li class="list__item" id="-jw9j4w_191"><p id="-jw9j4w_201">Le r&eacute;sultat de l'agr&eacute;gation est un <code class="code" id="-jw9j4w_202">AggregationResults&lt;Document&gt;</code> qu'on parcourt pour construire la <code class="code" id="-jw9j4w_203">Map&lt;String, Long&gt;</code>.</p></li></ul><p id="-jw9j4w_187"><span class="control" id="-jw9j4w_204">V&eacute;rification :</span> avec 8 t&acirc;ches dont 3 <code class="code" id="-jw9j4w_205">HIGH</code>, 3 <code class="code" id="-jw9j4w_206">MEDIUM</code>, 1 <code class="code" id="-jw9j4w_207">LOW</code> et 1 <code class="code" id="-jw9j4w_208">URGENT</code>, l'agr&eacute;gation doit retourner exactement ces valeurs dans <code class="code" id="-jw9j4w_209">tasksByPriority</code>. Le <code class="code" id="-jw9j4w_210">completionRate</code> doit correspondre au pourcentage arrondi &agrave; deux d&eacute;cimales.</p></div></div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jw9j4w_211">Le directeur technique de votre entreprise vous demande de pr&eacute;parer une d&eacute;monstration de l'API DoItNow pour un client potentiel. Il veut que l'API soit capable de paginer les r&eacute;sultats, de trier par n'importe quel champ, et d'afficher un tableau de bord avec les statistiques cl&eacute;s de l'utilisateur connect&eacute;. La d&eacute;monstration doit &ecirc;tre convaincante et professionnelle.</p><p id="-jw9j4w_212"><span class="control" id="-jw9j4w_215">Consignes :</span></p><ol class="list _decimal" id="-jw9j4w_213" type="1"><li class="list__item" id="-jw9j4w_216"><p id="-jw9j4w_220">Pagin&eacute;z l'endpoint principal <code class="code" id="-jw9j4w_221">GET /api/tasks</code> avec les param&egrave;tres <code class="code" id="-jw9j4w_222">page</code>, <code class="code" id="-jw9j4w_223">size</code>, <code class="code" id="-jw9j4w_224">sortBy</code> et <code class="code" id="-jw9j4w_225">direction</code>.</p></li><li class="list__item" id="-jw9j4w_217"><p id="-jw9j4w_226">Pagin&eacute;z l'endpoint de recherche <code class="code" id="-jw9j4w_227">GET /api/tasks/search?q=xxx</code>.</p></li><li class="list__item" id="-jw9j4w_218"><p id="-jw9j4w_228">Impl&eacute;mentez le tableau de bord <code class="code" id="-jw9j4w_229">GET /api/tasks/stats</code> avec <code class="code" id="-jw9j4w_230">MongoTemplate</code>.</p></li><li class="list__item" id="-jw9j4w_219"><p id="-jw9j4w_231">Cr&eacute;ez au moins 15 t&acirc;ches vari&eacute;es pour la d&eacute;monstration et montrez que la pagination fonctionne (navigation entre les pages), que le tri fonctionne (par date, par priorit&eacute;), et que les statistiques sont correctes.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-jw9j4w_232">La correction combine les exercices 5 et 6. Les fichiers concern&eacute;s sont :</p><ul class="list _bullet" id="-jw9j4w_233"><li class="list__item" id="-jw9j4w_237"><p id="-jw9j4w_242"><code class="code" id="-jw9j4w_243">repository/TaskRepository.java</code>: ajout des versions pagin&eacute;es</p></li><li class="list__item" id="-jw9j4w_238"><p id="-jw9j4w_244"><code class="code" id="-jw9j4w_245">service/TaskService.java</code>: m&eacute;thodes avec param&egrave;tres de pagination</p></li><li class="list__item" id="-jw9j4w_239"><p id="-jw9j4w_246"><code class="code" id="-jw9j4w_247">controller/TaskController.java</code>: endpoints pagin&eacute;s + stats</p></li><li class="list__item" id="-jw9j4w_240"><p id="-jw9j4w_248"><code class="code" id="-jw9j4w_249">dto/TaskStats.java</code> (nouveau)</p></li><li class="list__item" id="-jw9j4w_241"><p id="-jw9j4w_250"><code class="code" id="-jw9j4w_251">service/TaskStatsService.java</code> (nouveau)</p></li></ul><p id="-jw9j4w_234">Le code complet de chaque fichier est disponible dans les corrections des exercices 5 et 6 ci-dessus.</p><p id="-jw9j4w_235"><span class="control" id="-jw9j4w_252">Sc&eacute;nario de d&eacute;monstration avec Postman :</span></p><ol class="list _decimal" id="-jw9j4w_236" type="1"><li class="list__item" id="-jw9j4w_253"><p id="-jw9j4w_258">Cr&eacute;ez 15 t&acirc;ches avec des priorit&eacute;s, tags et &eacute;ch&eacute;ances vari&eacute;es.</p></li><li class="list__item" id="-jw9j4w_254"><p id="-jw9j4w_259"><code class="code" id="-jw9j4w_260">GET /api/tasks?page=0&amp;size=5</code>: v&eacute;rifiez <code class="code" id="-jw9j4w_261">totalElements: 15</code>, <code class="code" id="-jw9j4w_262">totalPages: 3</code>.</p></li><li class="list__item" id="-jw9j4w_255"><p id="-jw9j4w_263"><code class="code" id="-jw9j4w_264">GET /api/tasks?page=2&amp;size=5</code>: v&eacute;rifiez <code class="code" id="-jw9j4w_265">last: true</code>.</p></li><li class="list__item" id="-jw9j4w_256"><p id="-jw9j4w_266"><code class="code" id="-jw9j4w_267">GET /api/tasks?sortBy=priority&amp;direction=asc</code>: v&eacute;rifiez l'ordre.</p></li><li class="list__item" id="-jw9j4w_257"><p id="-jw9j4w_268"><code class="code" id="-jw9j4w_269">GET /api/tasks/stats</code>: v&eacute;rifiez que le total correspond et que la r&eacute;partition par priorit&eacute; est exacte.</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jw9j4w_270">Dans cette partie, vous avez transform&eacute; votre API en une solution professionnelle capable de g&eacute;rer de grands volumes de donn&eacute;es. La pagination avec <code class="code" id="-jw9j4w_271">Pageable</code> et <code class="code" id="-jw9j4w_272">Page&lt;T&gt;</code> garantit que chaque r&eacute;ponse a une taille pr&eacute;visible et ma&icirc;tris&eacute;e. Le tri avec <code class="code" id="-jw9j4w_273">Sort</code> permet au client de naviguer dans les donn&eacute;es selon ses besoins. Et le tableau de bord construit avec <code class="code" id="-jw9j4w_274">MongoTemplate</code> et le pipeline d'agr&eacute;gation de MongoDB offre des statistiques calcul&eacute;es directement par la base de donn&eacute;es, ce qui est bien plus performant que de charger tous les documents en m&eacute;moire pour les compter c&ocirc;t&eacute; Java.</p></section><div class="last-modified">24 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-02.html" class="navigation-links__prev">Auditing Automatique et Requ&ecirc;tes Personnalis&eacute;es</a><a href="module-08-04.html" class="navigation-links__next">Initialisation des Donn&eacute;es et Gestion d'Erreurs MongoDB</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

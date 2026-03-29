@@ -1,0 +1,363 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-29T18:01:34.99626"><title>Module 3 : G&eacute;rer les endpoints REST et la logique m&eacute;tier | CDA MUT Java Spring</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs Pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"notions-abord-es-et-comp-tences-reac","level":0,"title":"Notions Abordées et Compétences REAC","anchor":"#notions-abord-es-et-comp-tences-reac"},{"id":"1-la-couche-controller-le-point-de-contact","level":0,"title":"1. La Couche Controller : Le Point de Contact","anchor":"#1-la-couche-controller-le-point-de-contact"},{"id":"2-dtos-l-art-de-ne-pas-tout-r-v-ler","level":0,"title":"2. DTOs : L\u0027Art de Ne Pas Tout Révéler","anchor":"#2-dtos-l-art-de-ne-pas-tout-r-v-ler"},{"id":"3-l-injection-de-d-pendances-l-art-de-ne-pas-cr-er-d-objets","level":0,"title":"3. L\u0027Injection de Dépendances : L\u0027Art de Ne Pas Créer d\u0027Objets","anchor":"#3-l-injection-de-d-pendances-l-art-de-ne-pas-cr-er-d-objets"},{"id":"4-la-persistance-simul-e-une-interface-et-une-map","level":0,"title":"4. La Persistance Simulée : Une Interface et une Map","anchor":"#4-la-persistance-simul-e-une-interface-et-une-map"},{"id":"tp-3-impl-mentation-de-l-api-crud-compl-te","level":0,"title":"TP 3 : Implémentation de l\u0027API CRUD Complète","anchor":"#tp-3-impl-mentation-de-l-api-crud-compl-te"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions Techniques pour l\u0027Examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"},{"id":"suggestions-de-projets-pour-pratiquer","level":0,"title":"Suggestions de Projets pour Pratiquer","anchor":"#suggestions-de-projets-pour-pratiquer"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 3 : G&eacute;rer les endpoints REST et la logique m&eacute;tier | CDA MUT Java Spring"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA MUT Java Spring Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/003-module-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 3 : G&eacute;rer les endpoints REST et la logique m&eacute;tier | CDA MUT Java Spring"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/003-module-03.html#webpage",
+    "url": "writerside-documentation/003-module-03.html",
+    "name": "Module 3 : G&eacute;rer les endpoints REST et la logique m&eacute;tier | CDA MUT Java Spring",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA MUT Java Spring Help"
+}</script><!-- End Schema.org --></head><body data-id="003-module-03" data-main-title="Module 3 : Gérer les endpoints REST et la logique métier" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA MUT Java Spring  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="003-module-03" id="003-module-03.md">Module 3 : Gérer les endpoints REST et la logique métier</h1><p id="z60ncwp_3">Nous avons pos&eacute; les fondations de notre maison au module 2. L'application d&eacute;marre, elle a une adresse (un port), mais si on frappe &agrave; la porte, personne ne r&eacute;pond, &agrave; part un simple message de bienvenue. Il est temps de construire les pi&egrave;ces, les couloirs et de d&eacute;finir ce qui se passe dans chacune d'elles.</p><p id="z60ncwp_4">Ce module est le c&oelig;ur de la construction de notre API. Nous allons traduire le plan d'architecte du module 1 en code fonctionnel. Nous allons cr&eacute;er les &quot;pi&egrave;ces&quot; (nos couches <code class="code" id="z60ncwp_17">Controller</code>, <code class="code" id="z60ncwp_18">Service</code>, <code class="code" id="z60ncwp_19">Repository</code>), les relier entre elles et leur donner &agrave; chacune un r&ocirc;le pr&eacute;cis.</p><p id="z60ncwp_5">Imaginez que nous construisons le syst&egrave;me de commande de notre restaurant. Le <code class="code" id="z60ncwp_20">Controller</code> est le serveur qui prend la commande, le <code class="code" id="z60ncwp_21">Service</code> est le chef qui applique la recette, et le <code class="code" id="z60ncwp_22">Repository</code> est le commis qui va chercher les ingr&eacute;dients dans le garde-manger. &Agrave; la fin de ce module, notre &quot;cuisine&quot; sera enti&egrave;rement op&eacute;rationnelle, m&ecirc;me si pour l'instant, notre &quot;garde-manger&quot; est un simple carnet de notes (une persistance en m&eacute;moire).</p><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs P&eacute;dagogiques</h2><p id="z60ncwp_23">&Agrave; l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="z60ncwp_24"><li class="list__item" id="z60ncwp_25"><p id="z60ncwp_30"><span class="control" id="z60ncwp_31">Impl&eacute;menter</span> une API REST compl&egrave;te avec les op&eacute;rations CRUD (Create, Read, Update, Delete).</p></li><li class="list__item" id="z60ncwp_26"><p id="z60ncwp_32"><span class="control" id="z60ncwp_33">Appliquer</span> concr&egrave;tement l'architecture en 3 couches (Controller, Service, Repository).</p></li><li class="list__item" id="z60ncwp_27"><p id="z60ncwp_34"><span class="control" id="z60ncwp_35">Ma&icirc;triser</span> le concept d'Injection de D&eacute;pendances pour lier les couches de mani&egrave;re souple.</p></li><li class="list__item" id="z60ncwp_28"><p id="z60ncwp_36"><span class="control" id="z60ncwp_37">Utiliser</span> une simulation de persistance en m&eacute;moire pour vous concentrer sur la logique de l'API.</p></li><li class="list__item" id="z60ncwp_29"><p id="z60ncwp_38"><span class="control" id="z60ncwp_39">Cr&eacute;er et utiliser</span> des DTOs (Data Transfer Objects) pour d&eacute;coupler votre API de votre mod&egrave;le de donn&eacute;es interne.</p></li></ul></section><section class="chapter"><h2 id="notions-abord-es-et-comp-tences-reac" data-toc="notions-abord-es-et-comp-tences-reac">Notions Abord&eacute;es et Comp&eacute;tences REAC</h2><p id="z60ncwp_40">Ce module est tr&egrave;s dense et pratique. Il met en application les concepts th&eacute;oriques du module 1.</p><ul class="list _bullet" id="z60ncwp_41"><li class="list__item" id="z60ncwp_45"><p id="z60ncwp_51"><span class="control" id="z60ncwp_52">Mapping des requ&ecirc;tes HTTP :</span> <code class="code" id="z60ncwp_53">@GetMapping</code>, <code class="code" id="z60ncwp_54">@PostMapping</code>, <code class="code" id="z60ncwp_55">@PutMapping</code>, <code class="code" id="z60ncwp_56">@DeleteMapping</code>.</p></li><li class="list__item" id="z60ncwp_46"><p id="z60ncwp_57"><span class="control" id="z60ncwp_58">Extraction de donn&eacute;es :</span> <code class="code" id="z60ncwp_59">@PathVariable</code>, <code class="code" id="z60ncwp_60">@RequestBody</code>.</p></li><li class="list__item" id="z60ncwp_47"><p id="z60ncwp_61"><span class="control" id="z60ncwp_62">Data Transfer Objects (DTO) :</span> Isoler le mod&egrave;le de donn&eacute;es de l'API.</p></li><li class="list__item" id="z60ncwp_48"><p id="z60ncwp_63"><span class="control" id="z60ncwp_64">Composants Spring :</span> <code class="code" id="z60ncwp_65">@RestController</code>, <code class="code" id="z60ncwp_66">@Service</code>, <code class="code" id="z60ncwp_67">@Repository</code>.</p></li><li class="list__item" id="z60ncwp_49"><p id="z60ncwp_68"><span class="control" id="z60ncwp_69">Injection de D&eacute;pendances (DI) :</span> Le principe fondamental de Spring.</p></li><li class="list__item" id="z60ncwp_50"><p id="z60ncwp_70"><span class="control" id="z60ncwp_71">Interfaces et Impl&eacute;mentations :</span> Programmer vers une abstraction pour la couche de persistance.</p></li></ul><p id="z60ncwp_42">Ces notions sont au centre des comp&eacute;tences du REAC :</p><ul class="list _bullet" id="z60ncwp_43"><li class="list__item" id="z60ncwp_72"><p id="z60ncwp_75"><span class="control" id="z60ncwp_76">CCP 1 - Concevoir et d&eacute;velopper les composants d'interface utilisateur :</span> L'API REST est le contrat sur lequel s' appuiera l'interface utilisateur. D&eacute;finir des DTOs propres est une partie essentielle de ce contrat.</p></li><li class="list__item" id="z60ncwp_73"><p id="z60ncwp_77"><span class="control" id="z60ncwp_78">CCP 2 - Concevoir et d&eacute;velopper la persistance des donn&eacute;es :</span> En cr&eacute;ant une interface <code class="code" id="z60ncwp_79">Repository</code>, nous d&eacute;finissons le contrat de la persistance, m&ecirc;me si l'impl&eacute;mentation est encore en m&eacute;moire.</p></li><li class="list__item" id="z60ncwp_74"><p id="z60ncwp_80"><span class="control" id="z60ncwp_81">CCP 3 - Concevoir et d&eacute;velopper une application multicouche r&eacute;partie :</span> Ce module est une mise en pratique compl&egrave;te de la conception et du d&eacute;veloppement d'une application multicouche.</p></li></ul></section><section class="chapter"><h2 id="1-la-couche-controller-le-point-de-contact" data-toc="1-la-couche-controller-le-point-de-contact">1. La Couche Controller : Le Point de Contact</h2><p id="z60ncwp_82">Le <code class="code" id="z60ncwp_89">Controller</code> est la fa&ccedil;ade de notre API. C'est le seul point d'entr&eacute;e pour les requ&ecirc;tes venant de l'ext&eacute;rieur. Son r&ocirc;le n'est PAS de faire des calculs ou de parler &agrave; la base de donn&eacute;es. Son r&ocirc;le est de g&eacute;rer le protocole HTTP.</p><p id="z60ncwp_83"><span class="control" id="z60ncwp_90">Analogie :</span> C'est le r&eacute;ceptionniste d'un h&ocirc;tel. Il accueille le client (la requ&ecirc;te HTTP), comprend sa demande (&quot;je veux la chambre 201&quot;, &quot;je veux r&eacute;server une chambre&quot;), et transmet la demande au service comp&eacute;tent (le <code class="code" id="z60ncwp_91">Service</code>). Il ne fait pas le m&eacute;nage dans la chambre lui-m&ecirc;me.</p><p id="z60ncwp_84">Pour notre <code class="code" id="z60ncwp_92">TaskController</code>, nous allons d&eacute;finir des m&eacute;thodes pour chaque action CRUD.</p><div class="code-block" data-lang="java">
+package com.example.doitnow.controller;
+
+// ... imports
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;) // Préfixe commun pour tous les endpoints de ce contrôleur
+public class TaskController {
+
+    // ... la liaison avec le service viendra plus tard
+
+    // GET /api/tasks/{id}
+    @GetMapping(&quot;/{id}&quot;)
+    public TaskDTO getTaskById(@PathVariable String id) {
+        // Logique pour récupérer une tâche...
+        return null; // Temporaire
+    }
+
+    // POST /api/tasks
+    @PostMapping
+    public TaskDTO createTask(/* ... */) {
+        // Logique pour créer une tâche...
+        return null; // Temporaire
+    }
+
+    // ... autres méthodes PUT et DELETE
+}
+</div><p id="z60ncwp_86"><span class="control" id="z60ncwp_93">Nouvelles annotations :</span></p><ul class="list _bullet" id="z60ncwp_87"><li class="list__item" id="z60ncwp_94"><p id="z60ncwp_96"><code class="code" id="z60ncwp_97">@RequestMapping(&quot;/api/tasks&quot;)</code>: Applique un pr&eacute;fixe d'URL &agrave; toutes les m&eacute;thodes de cette classe. C'est plus propre que de le r&eacute;p&eacute;ter partout.</p></li><li class="list__item" id="z60ncwp_95"><p id="z60ncwp_98"><code class="code" id="z60ncwp_99">@PathVariable</code>: Extrait une partie de l'URL (ici, <code class="code" id="z60ncwp_100">{id}</code>) pour l'utiliser comme param&egrave;tre de m&eacute;thode. Par exemple, pour <code class="code" id="z60ncwp_101">/api/tasks/123</code>, <code class="code" id="z60ncwp_102">id</code> vaudra <code class="code" id="z60ncwp_103">&quot;123&quot;</code>.</p></li></ul></section><section class="chapter"><h2 id="2-dtos-l-art-de-ne-pas-tout-r-v-ler" data-toc="2-dtos-l-art-de-ne-pas-tout-r-v-ler">2. DTOs : L'Art de Ne Pas Tout R&eacute;v&eacute;ler</h2><p id="z60ncwp_104">Un probl&egrave;me se pose rapidement : notre mod&egrave;le de donn&eacute;es interne (<code class="code" id="z60ncwp_115">Task</code>) peut contenir des informations que nous ne voulons pas exposer, ou bien sa structure n'est pas id&eacute;ale pour une API.</p><p id="z60ncwp_105"><span class="control" id="z60ncwp_116">Analogie :</span> Le menu d'un restaurant (l'API) est une version simplifi&eacute;e de la fiche de recette technique utilis&eacute;e en cuisine (le mod&egrave;le de donn&eacute;es). Le menu ne mentionne pas la quantit&eacute; exacte de sel ou la marque de l'huile d'olive. Il pr&eacute;sente juste ce que le client a besoin de savoir.</p><p id="z60ncwp_106">Les <span class="control" id="z60ncwp_117">Data Transfer Objects (DTOs)</span> servent &agrave; &ccedil;a. Ce sont de simples classes qui d&eacute;finissent la structure des donn&eacute;es envoy&eacute;es et re&ccedil;ues par notre API.</p><p id="z60ncwp_107">Nous aurons besoin de deux DTOs pour les t&acirc;ches :</p><ol class="list _decimal" id="z60ncwp_108" type="1"><li class="list__item" id="z60ncwp_118"><p id="z60ncwp_120"><code class="code" id="z60ncwp_121">CreateTaskDTO</code>: Pour les donn&eacute;es n&eacute;cessaires &agrave; la cr&eacute;ation d'une t&acirc;che (le client ne fournit pas d'ID ou de date de cr&eacute;ation).</p></li><li class="list__item" id="z60ncwp_119"><p id="z60ncwp_122"><code class="code" id="z60ncwp_123">TaskDTO</code>: Pour repr&eacute;senter une t&acirc;che compl&egrave;te dans les r&eacute;ponses de l'API.</p></li></ol><div class="code-block" data-lang="java">
+// DTO pour la création d'une tâche
+// Pas d'ID, pas de date de création, pas de statut 'completed'
+public class CreateTaskDTO {
+    private String title;
+    private String description;
+    // Getters et Setters...
+}
+
+// DTO pour l'affichage d'une tâche
+// Contient toutes les infos utiles pour le client
+public class TaskDTO {
+    private String id;
+    private String title;
+    private String description;
+    private boolean completed;
+    // Getters et Setters...
+}
+</div><p id="z60ncwp_110">Maintenant, nous pouvons utiliser ces DTOs dans notre <code class="code" id="z60ncwp_124">Controller</code>. L'annotation <code class="code" id="z60ncwp_125">@RequestBody</code> indique &agrave; Spring de prendre le corps JSON de la requ&ecirc;te et de le transformer en un objet Java.</p><div class="code-block" data-lang="java">
+// Dans TaskController.java
+@PostMapping
+public TaskDTO createTask(@RequestBody CreateTaskDTO taskToCreate) {
+    // ...
+    return null;
+}
+</div><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_113"><p id="z60ncwp_126"><span class="control" id="z60ncwp_127">Bonne pratique :</span> Utiliser des DTOs est l'une des meilleures pratiques pour la conception d'API. Elle d&eacute;couple votre &quot;contrat&quot; public (l'API) de vos d&eacute;tails d'impl&eacute;mentation internes (le mod&egrave;le de donn&eacute;es). Vous pouvez changer votre mod&egrave;le de donn&eacute;es sans casser tous les clients qui utilisent votre API.</p></aside></section><section class="chapter"><h2 id="3-l-injection-de-d-pendances-l-art-de-ne-pas-cr-er-d-objets" data-toc="3-l-injection-de-d-pendances-l-art-de-ne-pas-cr-er-d-objets">3. L'Injection de D&eacute;pendances : L'Art de Ne Pas Cr&eacute;er d'Objets</h2><p id="z60ncwp_128">Comment notre <code class="code" id="z60ncwp_140">TaskController</code> va-t-il parler au <code class="code" id="z60ncwp_141">TaskService</code>? La mauvaise fa&ccedil;on serait de faire <code class="code" id="z60ncwp_142">TaskService service = new TaskService();</code> dans le contr&ocirc;leur.</p><p id="z60ncwp_129"><span class="control" id="z60ncwp_143">Pourquoi est-ce mauvais ?</span></p><ul class="list _bullet" id="z60ncwp_130"><li class="list__item" id="z60ncwp_144"><p id="z60ncwp_146"><span class="control" id="z60ncwp_147">Couplage fort :</span> Le <code class="code" id="z60ncwp_148">Controller</code> est maintenant responsable de la cr&eacute;ation du <code class="code" id="z60ncwp_149">Service</code>. Si le constructeur du <code class="code" id="z60ncwp_150">Service</code> change, il faut modifier le <code class="code" id="z60ncwp_151">Controller</code>.</p></li><li class="list__item" id="z60ncwp_145"><p id="z60ncwp_152"><span class="control" id="z60ncwp_153">Intestable :</span> Il est impossible de tester le <code class="code" id="z60ncwp_154">Controller</code> avec une fausse version (un &quot;mock&quot;) du <code class="code" id="z60ncwp_155">Service</code>, car il cr&eacute;e lui-m&ecirc;me la vraie version.</p></li></ul><p id="z60ncwp_131">Spring propose une solution bien plus &eacute;l&eacute;gante : <span class="control" id="z60ncwp_156">l'Inversion de Contr&ocirc;le (IoC)</span>, mise en &oelig;uvre par <span class="control" id="z60ncwp_157">l'Injection de D&eacute;pendances (DI)</span>.</p><p id="z60ncwp_132"><span class="control" id="z60ncwp_158">Analogie :</span> Vous ne construisez pas votre propre voiture pour aller au travail. Vous demandez &agrave; une usine (le &quot; contexte&quot; Spring) de vous en fournir une. Vous exprimez simplement votre besoin : &quot;J'ai besoin d'une <code class="code" id="z60ncwp_159">Voiture</code> &quot;. Spring vous la &quot;livre&quot; (l'injecte).</p><p id="z60ncwp_133">La meilleure fa&ccedil;on de faire de l'injection de d&eacute;pendances est via le <span class="control" id="z60ncwp_160">constructeur</span>.</p><div class="code-block" data-lang="java">
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+
+    // Le TaskService est &quot;injecté&quot; par Spring lors de la création du TaskController
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    // ... méthodes qui utilisent this.taskService ...
+    @GetMapping(&quot;/{id}&quot;)
+    public TaskDTO getTaskById(@PathVariable String id) {
+        return taskService.findTaskById(id);
+    }
+}
+</div><p id="z60ncwp_135">Pour que cela fonctionne, il faut que Spring sache que <code class="code" id="z60ncwp_161">TaskService</code> existe et qu'il peut &ecirc;tre inject&eacute;. On le d&eacute;clare comme un &quot;composant&quot; avec l'annotation <code class="code" id="z60ncwp_162">@Service</code>.</p><div class="code-block" data-lang="java">
+
+@Service // Dit à Spring : &quot;Ceci est un bean de service, gère-le !&quot;
+public class TaskService {
+    // ...
+}
+</div><p id="z60ncwp_137">Voici le diagramme de cette relation :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="320px" preserveAspectRatio="none" style="width:442px;height:320px;background:#FFFFFF;" version="1.1" viewBox="0 0 442 320" width="442px" zoomAndPan="magnify"><defs/><g><!--class TaskController--><g id="elem_TaskController"><rect codeLine="9" fill="#EEEEEE" height="78.0293" id="TaskController" rx="2.5" ry="2.5" style="stroke:#333333;stroke-width:1.0;" width="305" x="130.5" y="97.8"/><ellipse cx="228.75" cy="111.8" fill="#FFFFFF" rx="9" ry="9" style="stroke:#000000;stroke-width:1.0;"/><path d="M231.7231,117.4431 Q231.1421,117.7419 230.5029,117.8913 Q229.8638,118.0407 229.1582,118.0407 Q226.6514,118.0407 225.3315,116.3889 Q224.0117,114.737 224.0117,111.6159 Q224.0117,108.4865 225.3315,106.8347 Q226.6514,105.1828 229.1582,105.1828 Q229.8638,105.1828 230.5112,105.3322 Q231.1587,105.4816 231.7231,105.7805 L231.7231,108.5031 Q231.0923,107.9221 230.4988,107.6523 Q229.9053,107.3825 229.2744,107.3825 Q227.9297,107.3825 227.2449,108.4492 Q226.5601,109.5158 226.5601,111.6159 Q226.5601,113.7077 227.2449,114.7744 Q227.9297,115.841 229.2744,115.841 Q229.9053,115.841 230.4988,115.5712 Q231.0923,115.3015 231.7231,114.7204 Z " fill="#000000"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="101" x="246.25" y="117.3679">TaskController</text><line style="stroke:#333333;stroke-width:1.0;" x1="131.5" x2="434.5" y1="125.8" y2="125.8"/><rect fill="none" height="6" style="stroke:#000000;stroke-width:1.0;" width="6" x="138.5" y="136.8073"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="174" x="148.5" y="143.8752">taskService: TaskService</text><line style="stroke:#333333;stroke-width:1.0;" x1="131.5" x2="434.5" y1="150.8146" y2="150.8146"/><ellipse cx="141.5" cy="164.822" fill="#FFFFFF" rx="3" ry="3" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="281" x="148.5" y="168.8898">TaskController(TaskService taskService)</text></g><!--class TaskService--><g id="elem_TaskService"><rect codeLine="14" fill="#EEEEEE" height="61.0146" id="TaskService" rx="2.5" ry="2.5" style="stroke:#333333;stroke-width:1.0;" width="111" x="26.5" y="252.83"/><ellipse cx="39.5" cy="266.83" fill="#FFFFFF" rx="9" ry="9" style="stroke:#000000;stroke-width:1.0;"/><path d="M42.4731,272.4731 Q41.8921,272.7719 41.2529,272.9213 Q40.6138,273.0707 39.9082,273.0707 Q37.4014,273.0707 36.0815,271.4189 Q34.7617,269.767 34.7617,266.6459 Q34.7617,263.5165 36.0815,261.8647 Q37.4014,260.2128 39.9082,260.2128 Q40.6138,260.2128 41.2612,260.3622 Q41.9087,260.5116 42.4731,260.8105 L42.4731,263.5331 Q41.8423,262.9521 41.2488,262.6823 Q40.6553,262.4125 40.0244,262.4125 Q38.6797,262.4125 37.9949,263.4792 Q37.3101,264.5458 37.3101,266.6459 Q37.3101,268.7377 37.9949,269.8044 Q38.6797,270.871 40.0244,270.871 Q40.6553,270.871 41.2488,270.6012 Q41.8423,270.3315 42.4731,269.7504 Z " fill="#000000"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="83" x="51.5" y="272.3979">TaskService</text><line style="stroke:#333333;stroke-width:1.0;" x1="27.5" x2="136.5" y1="280.83" y2="280.83"/><text fill="#000000" font-family="Verdana" font-size="14" lengthAdjust="spacing" textLength="32" x="32.5" y="298.9052">// ...</text><line style="stroke:#333333;stroke-width:1.0;" x1="27.5" x2="136.5" y1="305.8446" y2="305.8446"/></g><g id="elem_GMN5"><path d="M218.5,11 L218.5,36.7993 A0,0 0 0 0 218.5,36.7993 L279,36.7993 L283,97.33 L287,36.7993 L347.5,36.7993 A0,0 0 0 0 347.5,36.7993 L347.5,21 L337.5,11 L218.5,11 A0,0 0 0 0 218.5,11 " fill="#FFFFFF" style="stroke:#000000;stroke-width:1.0;"/><path d="M337.5,11 L337.5,21 L347.5,21 L337.5,11 " fill="#FFFFFF" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="108" x="224.5" y="29.0698">@RestController</text></g><g id="elem_GMN8"><path d="M11,123.91 L11,149.7093 A0,0 0 0 0 11,149.7093 L51.47,149.7093 L75.98,252.35 L59.47,149.7093 L95,149.7093 A0,0 0 0 0 95,149.7093 L95,133.91 L85,123.91 L11,123.91 A0,0 0 0 0 11,123.91 " fill="#FFFFFF" style="stroke:#000000;stroke-width:1.0;"/><path d="M85,123.91 L85,133.91 L95,133.91 L85,123.91 " fill="#FFFFFF" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="63" x="17" y="141.9798">@Service</text></g><!--link TaskController to TaskService--><g id="link_TaskController_TaskService"><path codeLine="18" d="M219.9178,183.1664 C186.6578,207.0864 159.0915,226.8973 128.3415,249.0073 " fill="none" id="TaskController-TaskService" style="stroke:#333333;stroke-width:1.0;"/><polygon fill="none" points="229.66,176.16,222.4534,176.4158,219.9178,183.1664,227.1244,182.9106,229.66,176.16" style="stroke:#333333;stroke-width:1.0;"/><polygon fill="#333333" points="123.47,252.51,133.1123,250.5036,127.5295,249.5911,128.4421,244.0083,123.47,252.51" style="stroke:#333333;stroke-width:1.0;"/><text fill="#000000" font-family="Verdana" font-size="13" lengthAdjust="spacing" textLength="101" x="183.5" y="219.8998">utilise (inject&#233;)</text></g><!--SRC=[POv13e8m44NtFSM86ua15-nO69Hm0VK25KUjb0wP5bqO3-Gvl9Y8615drNd_p_yTkIEM29MMoWXRA5D9bYNaMbeBLm7DR6LU79Xgiqj94yCuox9MM33JfMDH5BLiIRn3xi6R4E-mZRH5IiOnQOtSPWVW6hX6FgiSuzRHBOqu7LnCUdB_pl-j-3XU-RCPX67uqWVb50Jp7tSCNksKLXPXeim9S_Uu-vumv9ekge3sm__7aApGkY_vCt-pa-xv1000]--></g></svg></div><section class="chapter"><h3 id="exercice-1-mettre-en-place-l-injection" data-toc="exercice-1-mettre-en-place-l-injection">Exercice 1 : Mettre en place l'injection</h3><p id="z60ncwp_163">Le <code class="code" id="z60ncwp_165">TaskService</code> aura besoin du <code class="code" id="z60ncwp_166">TaskRepository</code>. &Eacute;crivez le code du constructeur de la classe <code class="code" id="z60ncwp_167">TaskService</code> pour injecter correctement une d&eacute;pendance de type <code class="code" id="z60ncwp_168">TaskRepository</code>. N'oubliez pas l'annotation de classe pour <code class="code" id="z60ncwp_169">TaskService</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.repository.TaskRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    // Injection de dépendances par le constructeur
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    // ... autres méthodes
+}
+</div></div></div></section></section></section><section class="chapter"><h2 id="4-la-persistance-simul-e-une-interface-et-une-map" data-toc="4-la-persistance-simul-e-une-interface-et-une-map">4. La Persistance Simul&eacute;e : Une Interface et une <code class="code" id="z60ncwp_184">Map</code></h2><p id="z60ncwp_173">Nous ne voulons pas encore nous soucier de la base de donn&eacute;es. Mais nous avons besoin d'un endroit pour stocker nos t&acirc;ches pendant que l'application tourne. Nous allons donc cr&eacute;er une &quot;fausse&quot; couche de persistance.</p><p id="z60ncwp_174">La cl&eacute; ici est de programmer contre une <span class="control" id="z60ncwp_185">interface</span>. Nous d&eacute;finissons ce que notre couche de persistance <span class="emphasis" id="z60ncwp_186">doit faire</span>, mais pas <span class="emphasis" id="z60ncwp_187">comment</span> elle le fait.</p><p id="z60ncwp_175"><span class="control" id="z60ncwp_188"><code class="code" id="z60ncwp_189">TaskRepository.java</code> (l'interface, le &quot;contrat&quot;)</span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Task;
+
+import java.util.List;
+import java.util.Optional;
+
+// L'interface définit les opérations de persistance possibles
+public interface TaskRepository {
+    Task save(Task task);
+
+    List&lt;Task&gt; findAll();
+
+    Optional&lt;Task&gt; findById(String id);
+
+    void deleteById(String id);
+}
+</div><p id="z60ncwp_177"><span class="emphasis" id="z60ncwp_190"><code class="code" id="z60ncwp_191">Optional&lt;Task&gt;</code> est une mani&egrave;re propre en Java de g&eacute;rer les cas o&ugrave; un objet pourrait ne pas exister (pour &eacute;viter les <code class="code" id="z60ncwp_192">NullPointerException</code>).</span></p><p id="z60ncwp_178">Maintenant, nous cr&eacute;ons une <span class="control" id="z60ncwp_193">impl&eacute;mentation</span> de cette interface qui utilisera une simple <code class="code" id="z60ncwp_194">Map</code> en m&eacute;moire pour stocker les t&acirc;ches.</p><p id="z60ncwp_179"><span class="control" id="z60ncwp_195"><code class="code" id="z60ncwp_196">InMemoryTaskRepository.java</code> (l'impl&eacute;mentation, le &quot;d&eacute;tail&quot;)</span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Task;
+import org.springframework.stereotype.Repository;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Repository // Dit à Spring: &quot;Ceci est un bean de persistance&quot;
+public class InMemoryTaskRepository implements TaskRepository {
+
+    private final Map&lt;String, Task&gt; tasks = new ConcurrentHashMap&lt;&gt;();
+
+    @Override
+    public Task save(Task task) {
+        if (task.getId() == null) {
+            task.setId(UUID.randomUUID().toString());
+        }
+        tasks.put(task.getId(), task);
+        return task;
+    }
+
+    // ... implémentation des autres méthodes (findAll, findById...)
+}
+</div><p id="z60ncwp_181">L'annotation <code class="code" id="z60ncwp_197">@Repository</code> indique &agrave; Spring que cette classe est un composant de la couche d'acc&egrave;s aux donn&eacute;es.</p><p id="z60ncwp_182">Gr&acirc;ce &agrave; cela, notre <code class="code" id="z60ncwp_198">TaskService</code> d&eacute;pend de <code class="code" id="z60ncwp_199">TaskRepository</code> (l'interface), pas de <code class="code" id="z60ncwp_200">InMemoryTaskRepository</code> ( l'impl&eacute;mentation). Si demain, nous voulons passer &agrave; MongoDB, nous n'aurons qu'&agrave; cr&eacute;er une classe <code class="code" id="z60ncwp_201">MongoTaskRepository</code> et le reste de l'application fonctionnera sans modification !</p></section><section class="chapter"><h2 id="tp-3-impl-mentation-de-l-api-crud-compl-te" data-toc="tp-3-impl-mentation-de-l-api-crud-compl-te">TP 3 : Impl&eacute;mentation de l'API CRUD Compl&egrave;te</h2><p id="z60ncwp_202">Nous allons maintenant assembler toutes les pi&egrave;ces. L'objectif est de cr&eacute;er une API CRUD enti&egrave;rement fonctionnelle pour nos t&acirc;ches, en utilisant notre persistance en m&eacute;moire.</p><section class="chapter"><h3 id="tape-1-cr-er-le-mod-le-et-les-dtos" data-toc="tape-1-cr-er-le-mod-le-et-les-dtos">&Eacute;tape 1 : Cr&eacute;er le Mod&egrave;le et les DTOs</h3><ol class="list _decimal" id="z60ncwp_209" type="1"><li class="list__item" id="z60ncwp_210"><p id="z60ncwp_212">Cr&eacute;ez un package <code class="code" id="z60ncwp_213">model</code>. Dedans, cr&eacute;ez la classe <code class="code" id="z60ncwp_214">Task</code> avec les champs <code class="code" id="z60ncwp_215">id</code> (String), <code class="code" id="z60ncwp_216">title</code> (String), <code class="code" id="z60ncwp_217">description</code> (String), <code class="code" id="z60ncwp_218">completed</code> (boolean). Utilisez Lombok (<code class="code" id="z60ncwp_219">@Data</code>) pour g&eacute;n&eacute;rer getters, setters, etc.</p></li><li class="list__item" id="z60ncwp_211"><p id="z60ncwp_220">Cr&eacute;ez un package <code class="code" id="z60ncwp_221">dto</code>. Dedans, cr&eacute;ez les classes <code class="code" id="z60ncwp_222">TaskDTO</code> et <code class="code" id="z60ncwp_223">CreateTaskDTO</code> comme vu pr&eacute;c&eacute;demment.</p></li></ol></section><section class="chapter"><h3 id="tape-2-cr-er-la-couche-de-persistance" data-toc="tape-2-cr-er-la-couche-de-persistance">&Eacute;tape 2 : Cr&eacute;er la Couche de Persistance</h3><ol class="list _decimal" id="z60ncwp_224" type="1"><li class="list__item" id="z60ncwp_225"><p id="z60ncwp_228">Cr&eacute;ez un package <code class="code" id="z60ncwp_229">repository</code>.</p></li><li class="list__item" id="z60ncwp_226"><p id="z60ncwp_230">Cr&eacute;ez l'interface <code class="code" id="z60ncwp_231">TaskRepository</code> avec les m&eacute;thodes <code class="code" id="z60ncwp_232">save</code>, <code class="code" id="z60ncwp_233">findAll</code>, <code class="code" id="z60ncwp_234">findById</code>, <code class="code" id="z60ncwp_235">deleteById</code>.</p></li><li class="list__item" id="z60ncwp_227"><p id="z60ncwp_236">Cr&eacute;ez la classe <code class="code" id="z60ncwp_237">InMemoryTaskRepository</code> qui impl&eacute;mente cette interface. Utilisez une <code class="code" id="z60ncwp_238">Map&lt;String, Task&gt;</code> pour stocker les donn&eacute;es. Impl&eacute;mentez toutes les m&eacute;thodes.</p></li></ol></section><section class="chapter"><h3 id="tape-3-cr-er-la-couche-de-service" data-toc="tape-3-cr-er-la-couche-de-service">&Eacute;tape 3 : Cr&eacute;er la Couche de Service</h3><ol class="list _decimal" id="z60ncwp_239" type="1"><li class="list__item" id="z60ncwp_240"><p id="z60ncwp_244">Cr&eacute;ez un package <code class="code" id="z60ncwp_245">service</code>.</p></li><li class="list__item" id="z60ncwp_241"><p id="z60ncwp_246">Cr&eacute;ez la classe <code class="code" id="z60ncwp_247">TaskService</code>. Injectez <code class="code" id="z60ncwp_248">TaskRepository</code> via le constructeur.</p></li><li class="list__item" id="z60ncwp_242"><p id="z60ncwp_249">Impl&eacute;mentez les m&eacute;thodes pour la logique m&eacute;tier : <code class="code" id="z60ncwp_250">getAllTasks()</code>, <code class="code" id="z60ncwp_251">findTaskById(String id)</code>, <code class="code" id="z60ncwp_252">createTask(CreateTaskDTO dto)</code>, <code class="code" id="z60ncwp_253">updateTask(String id, TaskDTO dto)</code>, <code class="code" id="z60ncwp_254">deleteTask(String id)</code>.</p></li><li class="list__item" id="z60ncwp_243"><p id="z60ncwp_255"><span class="control" id="z60ncwp_256">Important :</span> Le service doit g&eacute;rer la conversion entre les DTOs et l'entit&eacute; <code class="code" id="z60ncwp_257">Task</code>. Par exemple, <code class="code" id="z60ncwp_258">createTask</code> re&ccedil;oit un <code class="code" id="z60ncwp_259">CreateTaskDTO</code> mais sauvegarde une entit&eacute; <code class="code" id="z60ncwp_260">Task</code>.</p></li></ol></section><section class="chapter"><h3 id="tape-4-cr-er-la-couche-controller" data-toc="tape-4-cr-er-la-couche-controller">&Eacute;tape 4 : Cr&eacute;er la Couche Controller</h3><ol class="list _decimal" id="z60ncwp_261" type="1"><li class="list__item" id="z60ncwp_262"><p id="z60ncwp_266">Dans le package <code class="code" id="z60ncwp_267">controller</code>, finalisez la classe <code class="code" id="z60ncwp_268">TaskController</code>.</p></li><li class="list__item" id="z60ncwp_263"><p id="z60ncwp_269">Injectez <code class="code" id="z60ncwp_270">TaskService</code> via le constructeur.</p></li><li class="list__item" id="z60ncwp_264"><p id="z60ncwp_271">Impl&eacute;mentez les 5 endpoints correspondant aux m&eacute;thodes du service :</p><ul class="list _bullet" id="z60ncwp_272"><li class="list__item" id="z60ncwp_273"><p id="z60ncwp_278"><code class="code" id="z60ncwp_279">GET /api/tasks</code></p></li><li class="list__item" id="z60ncwp_274"><p id="z60ncwp_280"><code class="code" id="z60ncwp_281">GET /api/tasks/{id}</code></p></li><li class="list__item" id="z60ncwp_275"><p id="z60ncwp_282"><code class="code" id="z60ncwp_283">POST /api/tasks</code></p></li><li class="list__item" id="z60ncwp_276"><p id="z60ncwp_284"><code class="code" id="z60ncwp_285">PUT /api/tasks/{id}</code></p></li><li class="list__item" id="z60ncwp_277"><p id="z60ncwp_286"><code class="code" id="z60ncwp_287">DELETE /api/tasks/{id}</code></p></li></ul></li><li class="list__item" id="z60ncwp_265"><p id="z60ncwp_288">Assurez-vous que le contr&ocirc;leur re&ccedil;oit et renvoie des DTOs, pas des entit&eacute;s <code class="code" id="z60ncwp_289">Task</code>.</p></li></ol></section><section class="chapter"><h3 id="tape-5-tester-avec-postman-insomnia-httpclient" data-toc="tape-5-tester-avec-postman-insomnia-httpclient">&Eacute;tape 5 : Tester avec Postman / Insomnia / HttpClient</h3><p id="z60ncwp_290">Lancez l'application et utilisez un client API pour tester chaque endpoint :</p><ol class="list _decimal" id="z60ncwp_291" type="1"><li class="list__item" id="z60ncwp_292"><p id="z60ncwp_298">Cr&eacute;ez une t&acirc;che (POST).</p></li><li class="list__item" id="z60ncwp_293"><p id="z60ncwp_299">R&eacute;cup&eacute;rez la liste des t&acirc;ches et v&eacute;rifiez que votre nouvelle t&acirc;che est l&agrave; (GET all).</p></li><li class="list__item" id="z60ncwp_294"><p id="z60ncwp_300">R&eacute;cup&eacute;rez la t&acirc;che par son ID (GET by ID).</p></li><li class="list__item" id="z60ncwp_295"><p id="z60ncwp_301">Mettez-la &agrave; jour (PUT).</p></li><li class="list__item" id="z60ncwp_296"><p id="z60ncwp_302">Supprimez-la (DELETE).</p></li><li class="list__item" id="z60ncwp_297"><p id="z60ncwp_303">V&eacute;rifiez qu'elle n'est plus dans la liste (GET all).</p></li></ol></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-tp-3" data-toc="correction-tp-3">Correction TP 3</h3></div><div class="collapse__content"><section class="chapter"><h4 id="tape-1-mod-le-et-dtos" data-toc="tape-1-mod-le-et-dtos">&Eacute;tape 1 : Mod&egrave;le et DTOs</h4><p id="z60ncwp_308"><span class="control" id="z60ncwp_314"><code class="code" id="z60ncwp_315">model/Task.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+import lombok.Data;
+
+@Data // Génère getters, setters, toString, equals, hashCode
+public class Task {
+    private String id;
+    private String title;
+    private String description;
+    private boolean completed;
+}
+</div><p id="z60ncwp_310"><span class="control" id="z60ncwp_316"><code class="code" id="z60ncwp_317">dto/CreateTaskDTO.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.dto;
+
+import lombok.Data;
+
+@Data
+public class CreateTaskDTO {
+    private String title;
+    private String description;
+}
+</div><p id="z60ncwp_312"><span class="control" id="z60ncwp_318"><code class="code" id="z60ncwp_319">dto/TaskDTO.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.dto;
+
+import lombok.Data;
+
+@Data
+public class TaskDTO {
+    private String id;
+    private String title;
+    private String description;
+    private boolean completed;
+}
+</div></section><section class="chapter"><h4 id="tape-2-couche-persistance" data-toc="tape-2-couche-persistance">&Eacute;tape 2 : Couche Persistance</h4><p id="z60ncwp_320"><span class="control" id="z60ncwp_324"><code class="code" id="z60ncwp_325">repository/TaskRepository.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Task;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface TaskRepository {
+    Task save(Task task);
+
+    List&lt;Task&gt; findAll();
+
+    Optional&lt;Task&gt; findById(String id);
+
+    void deleteById(String id);
+}
+</div><p id="z60ncwp_322"><span class="control" id="z60ncwp_326"><code class="code" id="z60ncwp_327">repository/InMemoryTaskRepository.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Task;
+import org.springframework.stereotype.Repository;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Repository
+public class InMemoryTaskRepository implements TaskRepository {
+
+    private final Map&lt;String, Task&gt; tasks = new ConcurrentHashMap&lt;&gt;();
+
+    @Override
+    public Task save(Task task) {
+        if (task.getId() == null || task.getId().isEmpty()) {
+            task.setId(UUID.randomUUID().toString());
+        }
+        tasks.put(task.getId(), task);
+        return task;
+    }
+
+    @Override
+    public List&lt;Task&gt; findAll() {
+        return new ArrayList&lt;&gt;(tasks.values());
+    }
+
+    @Override
+    public Optional&lt;Task&gt; findById(String id) {
+        return Optional.ofNullable(tasks.get(id));
+    }
+
+    @Override
+    public void deleteById(String id) {
+        tasks.remove(id);
+    }
+}
+</div></section><section class="chapter"><h4 id="tape-3-couche-service-avec-conversion-dto-entit" data-toc="tape-3-couche-service-avec-conversion-dto-entit">&Eacute;tape 3 : Couche Service (avec conversion DTO &lt;-&gt; Entit&eacute;)</h4><p id="z60ncwp_328"><span class="control" id="z60ncwp_330"><code class="code" id="z60ncwp_331">service/TaskService.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.dto.CreateTaskDTO;
+import com.example.doitnow.dto.TaskDTO;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.repository.TaskRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    public List&lt;TaskDTO&gt; getAllTasks() {
+        return taskRepository.findAll().stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+    public TaskDTO findTaskById(String id) {
+        // Nous verrons la gestion d'erreur au prochain module
+        return taskRepository.findById(id)
+                .map(this::convertToDTO)
+                .orElse(null);
+    }
+
+    public TaskDTO createTask(CreateTaskDTO createTaskDTO) {
+        Task task = new Task();
+        task.setTitle(createTaskDTO.getTitle());
+        task.setDescription(createTaskDTO.getDescription());
+        task.setCompleted(false); // Par défaut
+
+        Task savedTask = taskRepository.save(task);
+        return convertToDTO(savedTask);
+    }
+
+    public TaskDTO updateTask(String id, TaskDTO taskDTO) {
+        // Ici, on suppose que le client envoie l'objet complet
+        Task task = convertToEntity(taskDTO);
+        task.setId(id); // Assure que l'ID est le bon
+        Task updatedTask = taskRepository.save(task);
+        return convertToDTO(updatedTask);
+    }
+
+    public void deleteTask(String id) {
+        taskRepository.deleteById(id);
+    }
+
+    // Méthodes de conversion privées
+    private TaskDTO convertToDTO(Task task) {
+        TaskDTO dto = new TaskDTO();
+        dto.setId(task.getId());
+        dto.setTitle(task.getTitle());
+        dto.setDescription(task.getDescription());
+        dto.setCompleted(task.isCompleted());
+        return dto;
+    }
+
+    private Task convertToEntity(TaskDTO dto) {
+        Task task = new Task();
+        task.setId(dto.getId());
+        task.setTitle(dto.getTitle());
+        task.setDescription(dto.getDescription());
+        task.setCompleted(dto.isCompleted());
+        return task;
+    }
+}
+</div></section><section class="chapter"><h4 id="tape-4-couche-controller" data-toc="tape-4-couche-controller">&Eacute;tape 4 : Couche Controller</h4><p id="z60ncwp_332"><span class="control" id="z60ncwp_335"><code class="code" id="z60ncwp_336">controller/TaskController.java</code></span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.controller;
+
+import com.example.doitnow.dto.CreateTaskDTO;
+import com.example.doitnow.dto.TaskDTO;
+import com.example.doitnow.service.TaskService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @GetMapping
+    public List&lt;TaskDTO&gt; getAllTasks() {
+        return taskService.getAllTasks();
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public TaskDTO getTaskById(@PathVariable String id) {
+        return taskService.findTaskById(id);
+    }
+
+    @PostMapping
+    public TaskDTO createTask(@RequestBody CreateTaskDTO createTaskDTO) {
+        return taskService.createTask(createTaskDTO);
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public TaskDTO updateTask(@PathVariable String id, @RequestBody TaskDTO taskDTO) {
+        return taskService.updateTask(id, taskDTO);
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public void deleteTask(@PathVariable String id) {
+        taskService.deleteTask(id);
+    }
+}
+</div></section></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><div class="tabs" id="z60ncwp_337" data-anchors="[z60ncwp_339,z60ncwp_340]"><div class="tabs__content" data-gtm="tab" id="z60ncwp_339" data-title="Questions"><section class="chapter"><h3 id="questions-ouvertes" data-toc="questions-ouvertes">Questions ouvertes</h3><ol class="list _decimal" id="z60ncwp_343" type="1" start="2"><li class="list__item" id="z60ncwp_344"><p id="z60ncwp_346">Pourquoi est-il pr&eacute;f&eacute;rable d'utiliser l'injection de d&eacute;pendances par constructeur plut&ocirc;t que de cr&eacute;er des instances avec <code class="code" id="z60ncwp_347">new</code>?</p></li><li class="list__item" id="z60ncwp_345"><p id="z60ncwp_348">Expliquez le r&ocirc;le des DTOs et donnez deux raisons pour lesquelles leur utilisation est une bonne pratique.</p></li></ol></section><section class="chapter"><h3 id="questions-choix-multiple" data-toc="questions-choix-multiple">Questions &agrave; choix multiple</h3><ol class="list _decimal" id="z60ncwp_349" type="1" start="3"><li class="list__item" id="z60ncwp_350"><p id="z60ncwp_353">Quelle annotation est utilis&eacute;e pour extraire une valeur de l'URL, comme l'ID dans <code class="code" id="z60ncwp_355">/api/tasks/{id}</code>?</p><ul class="list _bullet" id="z60ncwp_354"><li class="list__item" id="z60ncwp_356"><p id="z60ncwp_360">a) <code class="code" id="z60ncwp_361">@RequestBody</code></p></li><li class="list__item" id="z60ncwp_357"><p id="z60ncwp_362">b) <code class="code" id="z60ncwp_363">@RequestParam</code></p></li><li class="list__item" id="z60ncwp_358"><p id="z60ncwp_364">c) <code class="code" id="z60ncwp_365">@PathVariable</code></p></li><li class="list__item" id="z60ncwp_359"><p id="z60ncwp_366">d) <code class="code" id="z60ncwp_367">@GetMapping</code></p></li></ul></li><li class="list__item" id="z60ncwp_351"><p id="z60ncwp_368">Dans quelle couche de l'architecture la logique m&eacute;tier (ex: &quot;un utilisateur ne peut pas cr&eacute;er plus de 10 t&acirc;ches par jour&quot;) devrait-elle &ecirc;tre impl&eacute;ment&eacute;e ?</p><ul class="list _bullet" id="z60ncwp_369"><li class="list__item" id="z60ncwp_370"><p id="z60ncwp_374">a) Controller</p></li><li class="list__item" id="z60ncwp_371"><p id="z60ncwp_375">b) Service</p></li><li class="list__item" id="z60ncwp_372"><p id="z60ncwp_376">c) Repository</p></li><li class="list__item" id="z60ncwp_373"><p id="z60ncwp_377">d) DTO</p></li></ul></li><li class="list__item" id="z60ncwp_352"><p id="z60ncwp_378">L'injection de d&eacute;pendances est une impl&eacute;mentation de quel principe de conception logicielle ?</p><ul class="list _bullet" id="z60ncwp_379"><li class="list__item" id="z60ncwp_380"><p id="z60ncwp_384">a) L'h&eacute;ritage</p></li><li class="list__item" id="z60ncwp_381"><p id="z60ncwp_385">b) L'encapsulation</p></li><li class="list__item" id="z60ncwp_382"><p id="z60ncwp_386">c) L'inversion de contr&ocirc;le (IoC)</p></li><li class="list__item" id="z60ncwp_383"><p id="z60ncwp_387">d) Le polymorphisme</p></li></ul></li></ol></section></div><div class="tabs__content" data-gtm="tab" id="z60ncwp_340" data-title="Corrections"><section class="chapter"><h3 id="r-ponses-aux-questions-ouvertes" data-toc="r-ponses-aux-questions-ouvertes">R&eacute;ponses aux questions ouvertes</h3><ol class="list _decimal" id="z60ncwp_390" type="1"><li class="list__item" id="z60ncwp_391"><p>Utiliser l'injection de d&eacute;pendances par constructeur est pr&eacute;f&eacute;rable pour plusieurs raisons : </p><ul class="list _bullet" id="z60ncwp_393"><li class="list__item" id="z60ncwp_394"><p><b id="z60ncwp_397">D&eacute;couplage :</b> La classe ne sait pas comment cr&eacute;er ses d&eacute;pendances, elle exprime juste son besoin. Cela la rend plus ind&eacute;pendante et r&eacute;utilisable.</p></li><li class="list__item" id="z60ncwp_395"><p><b id="z60ncwp_398">Testabilit&eacute; :</b> Il devient tr&egrave;s facile de fournir des &quot;mocks&quot; (fausses impl&eacute;mentations) des d&eacute;pendances lors des tests unitaires, permettant d'isoler et de tester la logique de la classe elle-m&ecirc;me.</p></li><li class="list__item" id="z60ncwp_396"><p><b id="z60ncwp_399">Clart&eacute; :</b> Les d&eacute;pendances d'une classe sont clairement visibles dans son constructeur.</p></li></ul></li><li class="list__item" id="z60ncwp_392"><p>Les DTOs (Data Transfer Objects) sont des objets qui transportent des donn&eacute;es entre les diff&eacute;rentes couches d'une application, et surtout entre le client et le serveur. C'est une bonne pratique pour deux raisons principales : </p><ul class="list _bullet" id="z60ncwp_400"><li class="list__item" id="z60ncwp_401"><p><b id="z60ncwp_403">D&eacute;couplage :</b> Ils cr&eacute;ent une s&eacute;paration nette entre le mod&egrave;le de donn&eacute;es interne (l'entit&eacute; de la base de donn&eacute;es) et le &quot;contrat&quot; public de l'API. On peut modifier l'un sans impacter l'autre.</p></li><li class="list__item" id="z60ncwp_402"><p><b id="z60ncwp_404">S&eacute;curit&eacute; et Efficacit&eacute; :</b> Ils permettent de contr&ocirc;ler pr&eacute;cis&eacute;ment quelles donn&eacute;es sont expos&eacute;es au client (on peut masquer des champs sensibles comme des mots de passe) et quelles donn&eacute;es sont attendues (on peut avoir un DTO pour la cr&eacute;ation diff&eacute;rent de celui pour la mise &agrave; jour).</p></li></ul></li></ol></section><section class="chapter"><h3 id="r-ponses-aux-qcm" data-toc="r-ponses-aux-qcm">R&eacute;ponses aux QCM</h3><ol class="list _decimal" id="z60ncwp_405" type="1" start="3"><li class="list__item" id="z60ncwp_406"><p id="z60ncwp_409">c) <code class="code" id="z60ncwp_410">@PathVariable</code></p></li><li class="list__item" id="z60ncwp_407"><p id="z60ncwp_411">b) Service</p></li><li class="list__item" id="z60ncwp_408"><p id="z60ncwp_412">c) L'inversion de contr&ocirc;le (IoC)</p></li></ol></section></div></div></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z60ncwp_413">Bravo ! Ce fut un module intense, mais regardez ce que vous avez accompli. Vous avez construit une API REST enti&egrave;rement fonctionnelle, structur&eacute;e de mani&egrave;re professionnelle en trois couches distinctes. Vous avez mis en pratique des concepts fondamentaux comme l'injection de d&eacute;pendances et l'utilisation de DTOs, des comp&eacute;tences essentielles pour tout d&eacute;veloppeur back-end moderne.</p><p id="z60ncwp_414">Notre application &quot;vit&quot;, m&ecirc;me si sa m&eacute;moire est volatile. Cependant, notre code a encore quelques faiblesses. Que se passe-t-il si un utilisateur essaie de cr&eacute;er une t&acirc;che sans titre ? Ou de r&eacute;cup&eacute;rer une t&acirc;che qui n'existe pas ? Pour l'instant, notre application risque de planter ou de retourner des erreurs peu claires.</p><p id="z60ncwp_415">Dans le prochain module, nous allons la rendre beaucoup plus robuste en ajoutant la validation des donn&eacute;es et une gestion centralis&eacute;e et propre des erreurs.</p></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions Techniques pour l'Examen CDA</h2><ol class="list _decimal" id="z60ncwp_416" type="1"><li class="list__item" id="z60ncwp_417"><p id="z60ncwp_422"><span class="control" id="z60ncwp_424">Qu'est-ce que l'Inversion de Contr&ocirc;le (IoC) ?</span></p><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_423"><p id="z60ncwp_425">C'est un principe de conception o&ugrave; le contr&ocirc;le du flux d'une application est invers&eacute;. Au lieu que le code de l'application appelle des biblioth&egrave;ques pour cr&eacute;er des objets, c'est un conteneur (le contexte Spring) qui est responsable de cr&eacute;er, configurer et lier les objets (les &quot;beans&quot;). L'injection de d&eacute;pendances est la mani&egrave;re la plus courante de mettre en &oelig;uvre l'IoC.</p></aside></li><li class="list__item" id="z60ncwp_418"><p id="z60ncwp_426"><span class="control" id="z60ncwp_428">Quelle est la diff&eacute;rence entre <code class="code" id="z60ncwp_429">@Service</code>, <code class="code" id="z60ncwp_430">@Repository</code> et <code class="code" id="z60ncwp_431">@Component</code>?</span></p><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_427"><p id="z60ncwp_432">Fonctionnellement, dans les versions modernes de Spring, elles sont tr&egrave;s similaires : toutes marquent une classe comme un bean g&eacute;r&eacute; par Spring. Cependant, elles ont une valeur s&eacute;mantique. <code class="code" id="z60ncwp_433">@Service</code> est pour la couche m&eacute;tier, <code class="code" id="z60ncwp_434">@Repository</code> pour la couche d'acc&egrave;s aux donn&eacute;es (et active la traduction des exceptions de persistance), et <code class="code" id="z60ncwp_435">@Component</code> est une annotation g&eacute;n&eacute;rique pour tout autre bean. Utiliser la bonne annotation aide &agrave; mieux comprendre l'architecture.</p></aside></li><li class="list__item" id="z60ncwp_419"><p id="z60ncwp_436"><span class="control" id="z60ncwp_438">Pourquoi utiliser une interface pour la couche Repository ?</span></p><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_437"><p id="z60ncwp_439">Pour respecter le principe de &quot;programmation orient&eacute;e interface&quot;. Cela d&eacute;couple la couche m&eacute;tier de l'impl&eacute;mentation de la persistance. Le service ne d&eacute;pend que du &quot;contrat&quot; (l'interface), pas de la mani&egrave;re dont les donn&eacute;es sont stock&eacute;es. Cela rend l'application plus flexible (on peut changer de base de donn&eacute;es en changeant juste l'impl&eacute;mentation) et plus facile &agrave; tester (on peut fournir un mock de l'interface).</p></aside></li><li class="list__item" id="z60ncwp_420"><p id="z60ncwp_440"><span class="control" id="z60ncwp_442">&Agrave; quoi sert l'annotation <code class="code" id="z60ncwp_443">@RequestBody</code>?</span></p><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_441"><p id="z60ncwp_444">Elle indique &agrave; Spring de lier le corps de la requ&ecirc;te HTTP (g&eacute;n&eacute;ralement du JSON ou du XML) &agrave; un objet Java pass&eacute; en param&egrave;tre de la m&eacute;thode du contr&ocirc;leur. Spring utilise des convertisseurs (comme Jackson pour le JSON) pour effectuer cette d&eacute;s&eacute;rialisation automatiquement.</p></aside></li><li class="list__item" id="z60ncwp_421"><p id="z60ncwp_445"><span class="control" id="z60ncwp_447">Quelle est la diff&eacute;rence entre <code class="code" id="z60ncwp_448">@RequestMapping</code>, <code class="code" id="z60ncwp_449">@GetMapping</code> et <code class="code" id="z60ncwp_450">@PostMapping</code>?</span></p><aside class="prompt" data-type="tip" data-title="" id="z60ncwp_446"><p id="z60ncwp_451"><code class="code" id="z60ncwp_452">@RequestMapping</code> est une annotation g&eacute;n&eacute;rique qui peut mapper n'importe quel type de requ&ecirc;te HTTP. On peut sp&eacute;cifier la m&eacute;thode avec <code class="code" id="z60ncwp_453">method = RequestMethod.GET</code>. <code class="code" id="z60ncwp_454">@GetMapping</code> et <code class="code" id="z60ncwp_455">@PostMapping</code> sont des raccourcis sp&eacute;cialis&eacute;s pour les requ&ecirc;tes <code class="code" id="z60ncwp_456">GET</code> et <code class="code" id="z60ncwp_457">POST</code> respectivement. Ils rendent le code plus lisible et concis. <code class="code" id="z60ncwp_458">@GetMapping</code> est l'&eacute;quivalent de <code class="code" id="z60ncwp_459">@RequestMapping(method = RequestMethod.GET)</code>.</p></aside></li></ol></section><section class="chapter"><h2 id="suggestions-de-projets-pour-pratiquer" data-toc="suggestions-de-projets-pour-pratiquer">Suggestions de Projets pour Pratiquer</h2><ol class="list _decimal" id="z60ncwp_460" type="1"><li class="list__item" id="z60ncwp_461"><p id="z60ncwp_463"><span class="control" id="z60ncwp_465">API &quot;Liste de Courses&quot; (D&eacute;butant)</span></p><ul class="list _bullet" id="z60ncwp_464"><li class="list__item" id="z60ncwp_466"><p id="z60ncwp_468"><span class="control" id="z60ncwp_469">Description :</span> Cr&eacute;ez une API CRUD compl&egrave;te pour g&eacute;rer une liste de courses. La ressource sera <code class="code" id="z60ncwp_470">ShoppingItem</code> ( avec des champs comme <code class="code" id="z60ncwp_471">name</code>, <code class="code" id="z60ncwp_472">quantity</code>, <code class="code" id="z60ncwp_473">isBought</code>).</p></li><li class="list__item" id="z60ncwp_467"><p id="z60ncwp_474"><span class="control" id="z60ncwp_475">Piste Technique :</span> Suivez exactement la m&ecirc;me structure que le TP 3 (3 couches, DTOs, persistance en m&eacute;moire). C'est un excellent exercice pour refaire les &eacute;tapes et consolider vos acquis.</p></li></ul></li><li class="list__item" id="z60ncwp_462"><p id="z60ncwp_476"><span class="control" id="z60ncwp_478">API &quot;Carnet d'adresses&quot; (Interm&eacute;diaire)</span></p><ul class="list _bullet" id="z60ncwp_477"><li class="list__item" id="z60ncwp_479"><p id="z60ncwp_481"><span class="control" id="z60ncwp_482">Description :</span> Cr&eacute;ez une API pour g&eacute;rer des contacts. La ressource <code class="code" id="z60ncwp_483">Contact</code> pourrait avoir des champs <code class="code" id="z60ncwp_484">firstName</code>, <code class="code" id="z60ncwp_485">lastName</code>, <code class="code" id="z60ncwp_486">email</code>, <code class="code" id="z60ncwp_487">phoneNumber</code>.</p></li><li class="list__item" id="z60ncwp_480"><p id="z60ncwp_488"><span class="control" id="z60ncwp_489">Piste Technique :</span> Appliquez l'architecture en 3 couches. Ajoutez un peu de logique m&eacute;tier dans le service, par exemple : une m&eacute;thode <code class="code" id="z60ncwp_490">findByLastName(String lastName)</code> qui filtre la liste des contacts. Vous devrez ajouter cette nouvelle m&eacute;thode dans l'interface <code class="code" id="z60ncwp_491">ContactRepository</code> et l'impl&eacute;menter.</p></li></ul></li></ol></section><div class="last-modified">18 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="002-module-02.html" class="navigation-links__prev">Module 2 : Cr&eacute;er un projet Spring Boot et ses fondations</a><a href="004-module-04.html" class="navigation-links__next">Module 4 : Validation des Donn&eacute;es et Gestion Centralis&eacute;e des Erreurs</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

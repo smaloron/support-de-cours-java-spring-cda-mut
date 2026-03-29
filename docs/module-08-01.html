@@ -1,0 +1,527 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-29T18:01:34.994437"><title>Propri&eacute;t&eacute; des T&acirc;ches et Enrichissement du Mod&egrave;le | CDA MUT Java Spring</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"les-relations-dans-un-monde-nosql","level":0,"title":"Les relations dans un monde NoSQL","anchor":"#les-relations-dans-un-monde-nosql"},{"id":"documents-embarqu-s-et-enrichissement-du-mod-le","level":0,"title":"Documents embarqués et enrichissement du modèle","anchor":"#documents-embarqu-s-et-enrichissement-du-mod-le"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Propri&eacute;t&eacute; des T&acirc;ches et Enrichissement du Mod&egrave;le | CDA MUT Java Spring"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA MUT Java Spring Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Propri&eacute;t&eacute; des T&acirc;ches et Enrichissement du Mod&egrave;le | CDA MUT Java Spring"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-01.html#webpage",
+    "url": "writerside-documentation/module-08-01.html",
+    "name": "Propri&eacute;t&eacute; des T&acirc;ches et Enrichissement du Mod&egrave;le | CDA MUT Java Spring",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA MUT Java Spring Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-01" data-main-title="Propriété des Tâches et Enrichissement du Modèle" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 : MongoDB Avancé -- Modélisation, Requêtes et Données Réelles"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA MUT Java Spring  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-01" id="module-08-01.md">Propriété des Tâches et Enrichissement du Modèle</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jwat3y_9">Votre application DoItNow a un d&eacute;faut majeur : toutes les t&acirc;ches sont visibles par tout le monde. N'importe quel utilisateur authentifi&eacute; peut voir, modifier ou supprimer les t&acirc;ches de n'importe qui d'autre. C'est un probl&egrave;me de s&eacute;curit&eacute; fondamental que nous allons r&eacute;soudre dans cette partie.</p><p id="-jwat3y_10">Imaginez un casier dans une &eacute;cole. Ce n'est pas parce que vous avez un badge d'acc&egrave;s au b&acirc;timent que vous devez pouvoir ouvrir le casier de tout le monde. Chaque casier doit &ecirc;tre li&eacute; &agrave; son propri&eacute;taire, et seul ce propri&eacute;taire peut y acc&eacute;der. C'est exactement le m&ecirc;me principe pour nos t&acirc;ches : avoir un token JWT valide (le badge) ne suffit pas, il faut aussi v&eacute;rifier que la t&acirc;che appartient bien &agrave; l'utilisateur connect&eacute;.</p><p id="-jwat3y_11">Nous allons aussi enrichir notre mod&egrave;le de donn&eacute;es avec des priorit&eacute;s, des tags et des dates d'&eacute;ch&eacute;ance, en exploitant la flexibilit&eacute; du mod&egrave;le NoSQL de MongoDB. C'est l'occasion de d&eacute;couvrir les <span class="control" id="-jwat3y_12">documents embarqu&eacute;s</span>, l'une des forces majeures de MongoDB.</p></section><section class="chapter"><h2 id="les-relations-dans-un-monde-nosql" data-toc="les-relations-dans-un-monde-nosql">Les relations dans un monde NoSQL</h2><p id="-jwat3y_13">Avez-vous d&eacute;j&agrave; essay&eacute; de ranger les affaires de toute une famille dans un seul placard sans &eacute;tiquettes ? C'est exactement ce que fait notre application actuellement : toutes les t&acirc;ches sont dans la m&ecirc;me collection, sans aucune indication de propri&eacute;t&eacute;.</p><p id="-jwat3y_14">En SQL, on cr&eacute;erait une cl&eacute; &eacute;trang&egrave;re entre les tables <code class="code" id="-jwat3y_21">tasks</code> et <code class="code" id="-jwat3y_22">users</code>. En MongoDB, l'approche est diff&eacute;rente et plus souple : on stocke simplement une <span class="control" id="-jwat3y_23">r&eacute;f&eacute;rence</span>, c'est-&agrave;-dire l'identifiant de l'utilisateur directement dans le document de la t&acirc;che. Ce n'est pas une contrainte v&eacute;rifi&eacute;e par la base de donn&eacute;es (comme une cl&eacute; &eacute;trang&egrave;re en SQL), c'est une convention que notre code applicatif doit respecter.</p><p id="-jwat3y_15">Il existe une r&egrave;gle du pouce pour choisir entre deux strat&eacute;gies de mod&eacute;lisation en NoSQL :</p><ul class="list _bullet" id="-jwat3y_16"><li class="list__item" id="-jwat3y_24"><p id="-jwat3y_26"><span class="control" id="-jwat3y_27">R&eacute;f&eacute;rencer</span> (stocker un ID) : quand l'objet li&eacute; a son propre cycle de vie, est partag&eacute; entre plusieurs documents, ou peut devenir volumineux. C'est le cas d'un <code class="code" id="-jwat3y_28">User</code> r&eacute;f&eacute;renc&eacute; par une <code class="code" id="-jwat3y_29">Task</code>-- un utilisateur existe ind&eacute;pendamment de ses t&acirc;ches.</p></li><li class="list__item" id="-jwat3y_25"><p id="-jwat3y_30"><span class="control" id="-jwat3y_31">Embarquer</span> (stocker l'objet entier &agrave; l'int&eacute;rieur) : quand les donn&eacute;es sont un d&eacute;tail du document parent, toujours lues ensemble, et n'ont pas de sens isol&eacute;ment. Nous verrons cela dans la suite de cette partie.</p></li></ul><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="303px" preserveAspectRatio="none" style="width:1151px;height:303px;background:#FFFFFF;" version="1.1" viewBox="0 0 1151 303" width="1151px" zoomAndPan="magnify"><defs/><g><!--cluster Strat?gie : R?f?rencer--><g id="cluster_Strat&#233;gie : R&#233;f&#233;rencer"><path d="M570.5,6 L724.5,6 A3.75,3.75 0 0 1 727,8.5 L734,28.4883 L1141.5,28.4883 A2.5,2.5 0 0 1 1144,30.9883 L1144,294.48 A2.5,2.5 0 0 1 1141.5,296.98 L570.5,296.98 A2.5,2.5 0 0 1 568,294.48 L568,8.5 A2.5,2.5 0 0 1 570.5,6 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="568" x2="734" y1="28.4883" y2="28.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="153" x="572" y="21.5352">Strat&#233;gie : R&#233;f&#233;rencer</text></g><!--cluster T1--><g id="cluster_T1"><rect fill="none" height="87.49" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="528" x="592" y="49"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="113" x="799.5" y="64.5352">Document Task</text></g><!--cluster U1--><g id="cluster_U1"><rect fill="none" height="87.49" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="383" x="737" y="185.49"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="110" x="873.5" y="201.0252">Document User</text></g><!--cluster Strat?gie : Embarquer--><g id="cluster_Strat&#233;gie : Embarquer"><path d="M8.5,6 L163.5,6 A3.75,3.75 0 0 1 166,8.5 L173,28.4883 L541.5,28.4883 A2.5,2.5 0 0 1 544,30.9883 L544,294.48 A2.5,2.5 0 0 1 541.5,296.98 L8.5,296.98 A2.5,2.5 0 0 1 6,294.48 L6,8.5 A2.5,2.5 0 0 1 8.5,6 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="173" y1="28.4883" y2="28.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="154" x="10" y="21.5352">Strat&#233;gie : Embarquer</text></g><!--cluster T2--><g id="cluster_T2"><rect fill="none" height="223.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="490" x="30" y="49"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="113" x="218.5" y="64.5352">Document Task</text></g><!--entity T1a--><g id="elem_T1a"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="608" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="96" x="618" y="107.5352">id: \"abc123\"</text></g><!--entity T1b--><g id="elem_T1b"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="157" x="759.5" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="137" x="769.5" y="107.5352">title: \"Rapport Q3\"</text></g><!--entity T1c--><g id="elem_T1c"><rect fill="#ADD8E6" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="152" x="952" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="132" x="962" y="107.5352">userId: \"user001\"</text></g><!--entity U1a--><g id="elem_U1a"><rect fill="#ADD8E6" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="122" x="753" y="220.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="763" y="244.0252">id: \"user001\"</text></g><!--entity U1b--><g id="elem_U1b"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="194" x="910" y="220.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="174" x="920" y="244.0252">email: \"alice@mail.com\"</text></g><!--entity T2a--><g id="elem_T2a"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="46" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="96" x="56" y="107.5352">id: \"abc456\"</text></g><!--entity T2b--><g id="elem_T2b"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="176" x="197" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="156" x="207" y="107.5352">title: \"R&#233;union client\"</text></g><!--entity T2c--><g id="elem_T2c"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="97" x="407.5" y="84"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="77" x="417.5" y="107.5352">metadata: {</text></g><!--entity T2d--><g id="elem_T2d"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="120" x="46" y="220.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="92" x="64" y="244.0252">priority: HIGH</text></g><!--entity T2e--><g id="elem_T2e"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="136" x="201" y="220.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108" x="219" y="244.0252">tags: [\"client\"]</text></g><!--entity T2f--><g id="elem_T2f"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="25" x="371.5" y="220.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="5" x="381.5" y="244.0252">}</text></g><!--link T1c to U1a--><g id="link_T1c_U1a"><path d="M992.49,120.93 C964.76,135.18 925.61,156.26 893,177.49 C872.62,190.76 855.3932,203.9268 839.8332,216.4568 " fill="none" id="T1c-to-U1a" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#181818" points="835.16,220.22,844.6785,217.6907,839.0543,217.084,839.661,211.4598,835.16,220.22" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="933.77" y="166.0584">r&#233;f&#233;rence par ID</text></g><!--SRC=[ZP5DReCm48Ntd694zr58VnOighPArKJgfcbObIu6Cr0hnb0pIAqY3iGvk5W1aKGG4NLZsVBtdiVlvJkfCpIOG4WH5egtzCEFIiOw8SqWceMCPMKeTXWJsEziaEigbWGkREeggYj3Mf2nOMy161ACEbODkKn5qNbiCT_PW3bidOuPK39qmRSn4CxYshTx3CSKIrRKWXlCijGml9tWO0mNEPbrPzlkvdFdY0guUfNn5p-fWXfLEJ6mbxVVQHJUvC13Py_1eVD0GGbArVrIIK4FxMacqkIe3VfHslbci_lEpGLpoXQQWc2zjCgf7fwJ0CrtyRyI5XTAkBczEuIrk512NHLQfXg4aettKN7MH4AC8JAwiEyHCKO0CYDJ8_dNXTNwPTLpuJd76ESkVFZsuTNFdZqBlEmleYxOqle3]--></g></svg></div><section class="chapter"><h3 id="exemple-pratique-userid" data-toc="exemple-pratique-userid">Exemple pratique : ajouter le userId dans Task</h3><p id="-jwat3y_32">La modification est simple : il suffit d'ajouter un champ <code class="code" id="-jwat3y_37">userId</code> dans notre entit&eacute; <code class="code" id="-jwat3y_38">Task</code> et de cr&eacute;er un index dessus pour acc&eacute;l&eacute;rer les requ&ecirc;tes de filtrage. Voici le mod&egrave;le <code class="code" id="-jwat3y_39">Task</code> mis &agrave; jour :</p><div class="code-block" data-lang="java">
+@Data
+@Document(collection = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    private String id;
+
+    @Indexed
+    private String title;
+
+    private String description;
+
+    private boolean completed;
+
+    @Indexed // Accélère le filtrage par utilisateur
+    private String userId;
+}
+</div><p id="-jwat3y_34">C&ocirc;t&eacute; repository, nous ajoutons deux query methods essentielles :</p><div class="code-block" data-lang="java">
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+
+    List&lt;Task&gt; findByCompleted(boolean completed);
+
+    List&lt;Task&gt; findByTitleContainingIgnoreCase(
+        String keyword
+    );
+}
+</div><p id="-jwat3y_36">La m&eacute;thode <code class="code" id="-jwat3y_40">findByIdAndUserId</code> est particuli&egrave;rement importante : elle permet de v&eacute;rifier en une seule requ&ecirc;te que la t&acirc;che existe <span class="control" id="-jwat3y_41">et</span> qu'elle appartient &agrave; l'utilisateur. C'est plus efficace et plus s&ucirc;r que de faire deux requ&ecirc;tes s&eacute;par&eacute;es.</p></section><section class="chapter"><h3 id="exemple-pratique-filtrage-service" data-toc="exemple-pratique-filtrage-service">Exemple pratique : filtrer dans le service</h3><p id="-jwat3y_42">Le filtrage se fait dans la couche <span class="control" id="-jwat3y_47">Service</span> et non dans le Controller. Pourquoi ? Parce que &laquo; un utilisateur ne doit acc&eacute;der qu'&agrave; ses propres donn&eacute;es &raquo; est une <span class="control" id="-jwat3y_48">r&egrave;gle m&eacute;tier</span>, pas une pr&eacute;occupation HTTP. Si demain vous exposez ces donn&eacute;es via un autre canal (WebSocket, batch, etc.), la r&egrave;gle sera toujours appliqu&eacute;e.</p><p id="-jwat3y_43">Voici comment r&eacute;cup&eacute;rer l'identifiant de l'utilisateur connect&eacute; depuis le contexte de s&eacute;curit&eacute; Spring :</p><div class="code-block" data-lang="java">
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public TaskService(
+            TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    // Récupère l'ID depuis le token JWT
+    private String getCurrentUserId() {
+        Authentication auth = SecurityContextHolder
+                .getContext().getAuthentication();
+        User user = (User) auth.getPrincipal();
+        return user.getId();
+    }
+
+    public List&lt;Task&gt; getAllTasks() {
+        return taskRepository
+                .findByUserId(getCurrentUserId());
+    }
+
+    public Task getTaskById(String id) {
+        return taskRepository
+                .findByIdAndUserId(id, getCurrentUserId())
+                .orElseThrow(() -&gt;
+                    new ResourceNotFoundException(
+                        &quot;Tâche introuvable : &quot; + id));
+    }
+
+    public Task createTask(Task task) {
+        // Injection automatique du propriétaire
+        task.setUserId(getCurrentUserId());
+        return taskRepository.save(task);
+    }
+
+    public Task updateTask(
+            String id, Task updatedTask) {
+        // getTaskById vérifie déjà l'appartenance
+        Task existing = getTaskById(id);
+        existing.setTitle(updatedTask.getTitle());
+        existing.setDescription(
+                updatedTask.getDescription());
+        existing.setCompleted(
+                updatedTask.isCompleted());
+        return taskRepository.save(existing);
+    }
+
+    public void deleteTask(String id) {
+        // getTaskById vérifie déjà l'appartenance
+        Task existing = getTaskById(id);
+        taskRepository.delete(existing);
+    }
+}
+</div><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="475px" preserveAspectRatio="none" style="width:918px;height:475px;background:#FFFFFF;" version="1.1" viewBox="0 0 918 475" width="918px" zoomAndPan="magnify"><defs/><g><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="44" x2="44" y1="81.4883" y2="394.5938"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="219" x2="219" y1="81.4883" y2="394.5938"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="334" x2="334" y1="81.4883" y2="394.5938"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="518.5" x2="518.5" y1="81.4883" y2="394.5938"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="649.5" x2="649.5" y1="81.4883" y2="394.5938"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="881" x2="881" y1="81.4883" y2="394.5938"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="72" x="5" y="78.5352">Alice (JWT)</text><ellipse cx="44" cy="13.5" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M44,21.5 L44,48.5 M31,29.5 L57,29.5 M44,48.5 L31,63.5 M44,48.5 L57,63.5 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="72" x="5" y="407.1289">Alice (JWT)</text><ellipse cx="44" cy="418.582" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M44,426.582 L44,453.582 M31,434.582 L57,434.582 M44,453.582 L31,468.582 M44,453.582 L57,468.582 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="161" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="168" y="70.5352">TaskController</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="161" y="393.5938"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="168" y="414.1289">TaskController</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="94" x="287" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80" x="294" y="70.5352">TaskService</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="94" x="287" y="393.5938"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80" x="294" y="414.1289">TaskService</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="123" x="457.5" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="464.5" y="70.5352">SecurityContext</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="123" x="457.5" y="393.5938"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="464.5" y="414.1289">SecurityContext</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="590.5" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="105" x="597.5" y="70.5352">TaskRepository</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="590.5" y="393.5938"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="105" x="597.5" y="414.1289">TaskRepository</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="845" y="78.5352">MongoDB</text><path d="M863,29 C863,19 881,19 881,19 C881,19 899,19 899,29 L899,55 C899,65 881,65 881,65 C881,65 863,65 863,55 L863,29 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M863,29 C863,39 881,39 881,39 C881,39 899,39 899,29 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="845" y="407.1289">MongoDB</text><path d="M863,420.082 C863,410.082 881,410.082 881,410.082 C881,410.082 899,410.082 899,420.082 L899,446.082 C899,456.082 881,456.082 881,456.082 C881,456.082 863,456.082 863,446.082 L863,420.082 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M863,420.082 C863,430.082 881,430.082 881,430.082 C881,430.082 899,430.082 899,420.082 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><polygon fill="#181818" points="207,108.7988,217,112.7988,207,116.7988,211,112.7988" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="44" x2="213" y1="112.7988" y2="112.7988"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="95" x="51" y="108.0566">GET /api/tasks</text><polygon fill="#181818" points="322,138.1094,332,142.1094,322,146.1094,326,142.1094" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="219" x2="328" y1="142.1094" y2="142.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="82" x="226" y="137.3672">getAllTasks()</text><polygon fill="#181818" points="507,167.4199,517,171.4199,507,175.4199,511,171.4199" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="334" x2="513" y1="171.4199" y2="171.4199"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="115" x="341" y="166.6777">getCurrentUserId()</text><polygon fill="#181818" points="345,196.7305,335,200.7305,345,204.7305,341,200.7305" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="339" x2="518" y1="200.7305" y2="200.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="351" y="195.9883">"user001" (extrait du JWT)</text><polygon fill="#181818" points="638,226.041,648,230.041,638,234.041,642,230.041" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="334" x2="644" y1="230.041" y2="230.041"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="148" x="341" y="225.2988">findByUserId("user001")</text><polygon fill="#181818" points="869,255.3516,879,259.3516,869,263.3516,873,259.3516" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="650" x2="875" y1="259.3516" y2="259.3516"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="207" x="657" y="254.6094">db.tasks.find({userId: "user001"})</text><polygon fill="#181818" points="661,284.6621,651,288.6621,661,292.6621,657,288.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="655" x2="880" y1="288.6621" y2="288.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="174" x="667" y="283.9199">[t&#226;ches d'Alice uniquement]</text><polygon fill="#181818" points="345,313.9727,335,317.9727,345,321.9727,341,317.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="339" x2="649" y1="317.9727" y2="317.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="351" y="313.2305">List&lt;Task&gt;</text><polygon fill="#181818" points="230,343.2832,220,347.2832,230,351.2832,226,347.2832" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="224" x2="333" y1="347.2832" y2="347.2832"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="236" y="342.541">List&lt;Task&gt;</text><polygon fill="#181818" points="55,372.5938,45,376.5938,55,380.5938,51,376.5938" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="49" x2="218" y1="376.5938" y2="376.5938"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="151" x="61" y="371.8516">200 OK + t&#226;ches d'Alice</text><!--SRC=[RP3BIiGm58RtUOf3DhR8p5INWmnCKn5l26t5XRZ8j74CrgOc9s8HNyPNySNCfSXuMUO_t_duJtY3IWDTTx8Ha9pTr2a5RY2yoS0roaOEl4UWDJUFJFMeLTS97IZsbwY4Vd6hOLpz75UYiLhYw2NY5IFoZw8KWpBIrHe3KfAM8zzm8u1UgdwhYZpaHKv8h3rR0OCbd1pNiE23NA2J6C9yNhbyAt3TTTviafHK8MOnPrPhqUEr4VgqzKEtD6rHwy8iEw2GkBAQIuJMWl-Wg2WTSo_xDX-dxU-5b9GUA797j9jvQ3FtQF9c0xeZVq-9usQJxnO_Fve7OQ3TYvVPNZvRyUGgtddfLEr26ZpozwnybUdwdJ0U4GrBECmok3g7VVWb9ry0]--></g></svg></div><p id="-jwat3y_46">Remarquez que le Controller n'a pas besoin de changer : c'est le Service qui g&egrave;re l'isolation. Le Controller continue d'appeler <code class="code" id="-jwat3y_49">taskService.getAllTasks()</code> comme avant.</p></section><section class="chapter"><h3 id="exercice-1" data-toc="exercice-1">Exercice 1</h3><p id="-jwat3y_50">Modifiez votre application pour que chaque t&acirc;che soit li&eacute;e &agrave; l'utilisateur qui l'a cr&eacute;&eacute;e. Toutes les op&eacute;rations CRUD doivent &ecirc;tre filtr&eacute;es par l'utilisateur authentifi&eacute;.</p><p id="-jwat3y_51"><span class="control" id="-jwat3y_54">Consignes :</span></p><ol class="list _decimal" id="-jwat3y_52" type="1"><li class="list__item" id="-jwat3y_55"><p id="-jwat3y_59">Ajoutez le champ <code class="code" id="-jwat3y_60">userId</code> (index&eacute;) dans <code class="code" id="-jwat3y_61">Task</code>.</p></li><li class="list__item" id="-jwat3y_56"><p id="-jwat3y_62">Ajoutez les query methods <code class="code" id="-jwat3y_63">findByUserId</code> et <code class="code" id="-jwat3y_64">findByIdAndUserId</code> dans <code class="code" id="-jwat3y_65">TaskRepository</code>.</p></li><li class="list__item" id="-jwat3y_57"><p id="-jwat3y_66">Modifiez <code class="code" id="-jwat3y_67">TaskService</code> pour injecter automatiquement le <code class="code" id="-jwat3y_68">userId</code> &agrave; la cr&eacute;ation et filtrer par <code class="code" id="-jwat3y_69">userId</code> sur toutes les op&eacute;rations.</p></li><li class="list__item" id="-jwat3y_58"><p id="-jwat3y_70">Testez avec Postman : cr&eacute;ez deux utilisateurs (Alice et Bob), cr&eacute;ez des t&acirc;ches avec chaque utilisateur, puis v&eacute;rifiez qu'Alice ne voit pas les t&acirc;ches de Bob et inversement. V&eacute;rifiez aussi qu'Alice ne peut pas supprimer une t&acirc;che de Bob (m&ecirc;me en connaissant l'ID).</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><p id="-jwat3y_71">Pour r&eacute;soudre cet exercice, proc&eacute;dez en trois &eacute;tapes :</p><p id="-jwat3y_72"><span class="control" id="-jwat3y_82">&Eacute;tape 1 -- Modifier le mod&egrave;le <code class="code" id="-jwat3y_83">Task.java</code>:</span></p><p id="-jwat3y_73">Ajoutez le champ <code class="code" id="-jwat3y_84">userId</code> avec l'annotation <code class="code" id="-jwat3y_85">@Indexed</code> pour acc&eacute;l&eacute;rer les recherches. L'index est important car chaque requ&ecirc;te filtrera par ce champ :</p><div class="code-block" data-lang="java">
+@Data
+@Document(collection = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    private String id;
+
+    @Indexed
+    private String title;
+
+    private String description;
+
+    private boolean completed;
+
+    @Indexed
+    private String userId;
+}
+</div><p id="-jwat3y_75"><span class="control" id="-jwat3y_86">&Eacute;tape 2 -- Modifier <code class="code" id="-jwat3y_87">TaskRepository.java</code>:</span></p><div class="code-block" data-lang="java">
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+
+    List&lt;Task&gt; findByCompleted(boolean completed);
+
+    List&lt;Task&gt; findByTitleContainingIgnoreCase(
+        String keyword
+    );
+}
+</div><p id="-jwat3y_77"><span class="control" id="-jwat3y_88">&Eacute;tape 3 -- Modifier <code class="code" id="-jwat3y_89">TaskService.java</code>:</span></p><p id="-jwat3y_78">Reportez-vous au code complet pr&eacute;sent&eacute; dans l'exemple pratique ci-dessus. Les points cl&eacute;s sont : la m&eacute;thode <code class="code" id="-jwat3y_90">getCurrentUserId()</code> qui extrait l'identifiant depuis le <code class="code" id="-jwat3y_91">SecurityContextHolder</code>, l'injection automatique du <code class="code" id="-jwat3y_92">userId</code> dans <code class="code" id="-jwat3y_93">createTask()</code>, et l'utilisation de <code class="code" id="-jwat3y_94">findByIdAndUserId</code> dans <code class="code" id="-jwat3y_95">getTaskById()</code> pour garantir l'isolation.</p><p id="-jwat3y_79"><span class="control" id="-jwat3y_96">V&eacute;rification avec Postman :</span></p><ol class="list _decimal" id="-jwat3y_80" type="1"><li class="list__item" id="-jwat3y_97"><p id="-jwat3y_104"><code class="code" id="-jwat3y_105">POST /api/auth/register</code> avec <code class="code" id="-jwat3y_106">alice@test.com</code></p></li><li class="list__item" id="-jwat3y_98"><p id="-jwat3y_107"><code class="code" id="-jwat3y_108">POST /api/auth/register</code> avec <code class="code" id="-jwat3y_109">bob@test.com</code></p></li><li class="list__item" id="-jwat3y_99"><p id="-jwat3y_110"><code class="code" id="-jwat3y_111">POST /api/auth/login</code> avec Alice, r&eacute;cup&eacute;rez le token</p></li><li class="list__item" id="-jwat3y_100"><p id="-jwat3y_112"><code class="code" id="-jwat3y_113">POST /api/tasks</code> avec le token d'Alice : cr&eacute;ez une t&acirc;che</p></li><li class="list__item" id="-jwat3y_101"><p id="-jwat3y_114"><code class="code" id="-jwat3y_115">POST /api/auth/login</code> avec Bob, r&eacute;cup&eacute;rez le token</p></li><li class="list__item" id="-jwat3y_102"><p id="-jwat3y_116"><code class="code" id="-jwat3y_117">GET /api/tasks</code> avec le token de Bob : la liste doit &ecirc;tre vide</p></li><li class="list__item" id="-jwat3y_103"><p id="-jwat3y_118"><code class="code" id="-jwat3y_119">DELETE /api/tasks/{id-tache-alice}</code> avec le token de Bob : doit retourner 404</p></li></ol></div></div></section></section></section><section class="chapter"><h2 id="documents-embarqu-s-et-enrichissement-du-mod-le" data-toc="documents-embarqu-s-et-enrichissement-du-mod-le">Documents embarqu&eacute;s et enrichissement du mod&egrave;le</h2><p id="-jwat3y_120">Avez-vous d&eacute;j&agrave; ouvert un colis bien emball&eacute; o&ugrave; tout est parfaitement rang&eacute; &agrave; l'int&eacute;rieur : le produit, la notice, les accessoires ? C'est le principe d'un document embarqu&eacute; dans MongoDB. Au lieu de stocker la notice dans un tiroir s&eacute;par&eacute;, elle est directement dans le colis. Quand vous prenez le colis, tout vient avec.</p><p id="-jwat3y_121">Notre mod&egrave;le <code class="code" id="-jwat3y_127">Task</code> est tr&egrave;s minimaliste : un titre, une description, un statut. Dans une vraie application de gestion de t&acirc;ches, on veut pouvoir assigner une priorit&eacute;, ajouter des tags, fixer une date d'&eacute;ch&eacute;ance. MongoDB excelle dans ce domaine : contrairement aux bases relationnelles o&ugrave; ajouter une liste de tags n&eacute;cessiterait une table de jointure, en NoSQL on peut simplement embarquer ces donn&eacute;es directement dans le document.</p><p id="-jwat3y_122">Quand embarquer plut&ocirc;t que r&eacute;f&eacute;rencer ?</p><ul class="list _bullet" id="-jwat3y_123"><li class="list__item" id="-jwat3y_128"><p id="-jwat3y_131">Les donn&eacute;es sont toujours lues avec le parent (on ne cherche jamais une priorit&eacute; toute seule).</p></li><li class="list__item" id="-jwat3y_129"><p id="-jwat3y_132">Les donn&eacute;es n'ont pas de sens en dehors du parent.</p></li><li class="list__item" id="-jwat3y_130"><p id="-jwat3y_133">Le sous-objet ne grandira pas de mani&egrave;re incontr&ocirc;l&eacute;e (une liste de 3-5 tags, oui ; un historique de 10 000 commentaires, non).</p></li></ul><section class="chapter"><h3 id="exemple-pratique-enrichir-task" data-toc="exemple-pratique-enrichir-task">Exemple pratique : enrichir le mod&egrave;le Task</h3><p id="-jwat3y_134">Commen&ccedil;ons par cr&eacute;er un enum pour les niveaux de priorit&eacute; :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+public enum Priority {
+    LOW,
+    MEDIUM,
+    HIGH,
+    URGENT
+}
+</div><p id="-jwat3y_136">Puis enrichissons notre entit&eacute; <code class="code" id="-jwat3y_141">Task</code> avec les nouveaux champs :</p><div class="code-block" data-lang="java">
+@Data
+@Document(collection = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    private String id;
+
+    @Indexed
+    private String title;
+
+    private String description;
+
+    private boolean completed;
+
+    @Indexed
+    private String userId;
+
+    // Valeur par défaut : MEDIUM
+    @NotNull(message =
+        &quot;La priorité est obligatoire&quot;)
+    private Priority priority = Priority.MEDIUM;
+
+    // Liste libre de tags embarqués
+    private List&lt;String&gt; tags = new ArrayList&lt;&gt;();
+
+    // Date d'échéance (peut être null)
+    @FutureOrPresent(message =
+        &quot;La date d'échéance ne peut pas &quot;
+        + &quot;être dans le passé&quot;)
+    private LocalDate dueDate;
+}
+</div><p id="-jwat3y_138">Le document r&eacute;sultant dans MongoDB ressemblera &agrave; ceci :</p><div class="code-block" data-lang="json">
+{
+  &quot;_id&quot;: &quot;664a1b2c3d4e5f6a7b8c9d0e&quot;,
+  &quot;title&quot;: &quot;Rédiger le rapport Q3&quot;,
+  &quot;description&quot;: &quot;Inclure les chiffres de vente&quot;,
+  &quot;completed&quot;: false,
+  &quot;userId&quot;: &quot;664a1b2c3d4e5f6a7b8c9d01&quot;,
+  &quot;priority&quot;: &quot;HIGH&quot;,
+  &quot;tags&quot;: [&quot;rapport&quot;, &quot;finance&quot;, &quot;Q3&quot;],
+  &quot;dueDate&quot;: &quot;2025-10-15&quot;
+}
+</div><p id="-jwat3y_140">Remarquez comment la liste <code class="code" id="-jwat3y_142">tags</code> est directement embarqu&eacute;e dans le document, sans collection s&eacute;par&eacute;e. C'est la force du mod&egrave;le document : les donn&eacute;es qui voyagent ensemble vivent ensemble.</p></section><section class="chapter"><h3 id="exemple-pratique-query-methods-enrichies" data-toc="exemple-pratique-query-methods-enrichies">Exemple pratique : nouvelles query methods</h3><p id="-jwat3y_143">Nous pouvons maintenant ajouter des m&eacute;thodes de recherche qui exploitent ces nouveaux champs :</p><div class="code-block" data-lang="java">
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+
+    // Filtrer par priorité pour un utilisateur
+    List&lt;Task&gt; findByUserIdAndPriority(
+        String userId, Priority priority
+    );
+
+    // Chercher par tag (dans la liste embarquée)
+    List&lt;Task&gt; findByUserIdAndTagsContaining(
+        String userId, String tag
+    );
+
+    // Tâches en retard : échéance passée + non
+    // complétées
+    List&lt;Task&gt; findByUserIdAndDueDateBeforeAndCompletedFalse(
+        String userId, LocalDate date
+    );
+}
+</div><p id="-jwat3y_145">La m&eacute;thode <code class="code" id="-jwat3y_146">findByUserIdAndTagsContaining</code> illustre la puissance des query methods de Spring Data : m&ecirc;me pour chercher dans une liste embarqu&eacute;e, il suffit d'utiliser le mot-cl&eacute; <code class="code" id="-jwat3y_147">Containing</code>.</p></section><section class="chapter"><h3 id="exercice-2" data-toc="exercice-2">Exercice 2</h3><p id="-jwat3y_148">Enrichissez le mod&egrave;le <code class="code" id="-jwat3y_152">Task</code> et cr&eacute;ez les endpoints correspondants.</p><p id="-jwat3y_149"><span class="control" id="-jwat3y_153">Consignes :</span></p><ol class="list _decimal" id="-jwat3y_150" type="1"><li class="list__item" id="-jwat3y_154"><p id="-jwat3y_159">Ajoutez les champs <code class="code" id="-jwat3y_160">priority</code> (enum), <code class="code" id="-jwat3y_161">tags</code> (liste de strings) et <code class="code" id="-jwat3y_162">dueDate</code> (LocalDate) &agrave; <code class="code" id="-jwat3y_163">Task</code>.</p></li><li class="list__item" id="-jwat3y_155"><p id="-jwat3y_164">Mettez &agrave; jour la validation (<code class="code" id="-jwat3y_165">@NotNull</code> sur priority, <code class="code" id="-jwat3y_166">@FutureOrPresent</code> sur dueDate).</p></li><li class="list__item" id="-jwat3y_156"><p id="-jwat3y_167">Ajoutez les query methods correspondantes dans <code class="code" id="-jwat3y_168">TaskRepository</code>.</p></li><li class="list__item" id="-jwat3y_157"><p id="-jwat3y_169">Cr&eacute;ez les endpoints suivants dans <code class="code" id="-jwat3y_170">TaskController</code>: <code class="code" id="-jwat3y_171">GET /api/tasks/overdue</code> (t&acirc;ches en retard de l'utilisateur connect&eacute;), <code class="code" id="-jwat3y_172">GET /api/tasks?priority=HIGH</code> (filtre par priorit&eacute;), <code class="code" id="-jwat3y_173">GET /api/tasks?tag=finance</code> (filtre par tag).</p></li><li class="list__item" id="-jwat3y_158"><p id="-jwat3y_174">Testez avec Postman en cr&eacute;ant des t&acirc;ches avec diff&eacute;rentes priorit&eacute;s, tags et &eacute;ch&eacute;ances.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h4></div><div class="collapse__content"><p id="-jwat3y_175"><span class="control" id="-jwat3y_183">Mod&egrave;le <code class="code" id="-jwat3y_184">Priority.java</code>:</span></p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+public enum Priority {
+    LOW,
+    MEDIUM,
+    HIGH,
+    URGENT
+}
+</div><p id="-jwat3y_177"><span class="control" id="-jwat3y_185">Mod&egrave;le <code class="code" id="-jwat3y_186">Task.java</code> enrichi :</span></p><p id="-jwat3y_178">Reportez-vous au code complet de l'exemple pratique ci-dessus.</p><p id="-jwat3y_179"><span class="control" id="-jwat3y_187">M&eacute;thodes ajout&eacute;es dans <code class="code" id="-jwat3y_188">TaskService.java</code>:</span></p><div class="code-block" data-lang="java">
+public List&lt;Task&gt; getTasksByPriority(
+        Priority priority) {
+    return taskRepository.findByUserIdAndPriority(
+        getCurrentUserId(), priority);
+}
+
+public List&lt;Task&gt; getTasksByTag(String tag) {
+    return taskRepository
+        .findByUserIdAndTagsContaining(
+            getCurrentUserId(), tag);
+}
+
+public List&lt;Task&gt; getOverdueTasks() {
+    return taskRepository
+        .findByUserIdAndDueDateBeforeAndCompletedFalse(
+            getCurrentUserId(), LocalDate.now());
+}
+</div><p id="-jwat3y_181"><span class="control" id="-jwat3y_189">Endpoints dans <code class="code" id="-jwat3y_190">TaskController.java</code>:</span></p><div class="code-block" data-lang="java">
+@GetMapping
+public ResponseEntity&lt;List&lt;Task&gt;&gt; getTasks(
+        @RequestParam(required = false)
+            Priority priority,
+        @RequestParam(required = false)
+            String tag) {
+    if (priority != null) {
+        return ResponseEntity.ok(
+            taskService.getTasksByPriority(priority));
+    }
+    if (tag != null) {
+        return ResponseEntity.ok(
+            taskService.getTasksByTag(tag));
+    }
+    return ResponseEntity.ok(
+        taskService.getAllTasks());
+}
+
+@GetMapping(&quot;/overdue&quot;)
+public ResponseEntity&lt;List&lt;Task&gt;&gt; getOverdueTasks() {
+    return ResponseEntity.ok(
+        taskService.getOverdueTasks());
+}
+</div></div></div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jwat3y_191">Vous travaillez pour une startup qui d&eacute;veloppe un outil de gestion de projets. Le product owner vous demande de mettre en place l'isolation des donn&eacute;es entre les membres de l'&eacute;quipe et d'enrichir les tickets avec des m&eacute;tadonn&eacute;es.</p><p id="-jwat3y_192"><span class="control" id="-jwat3y_195">Consignes :</span></p><ol class="list _decimal" id="-jwat3y_193" type="1"><li class="list__item" id="-jwat3y_196"><p id="-jwat3y_201">Partez de votre application DoItNow existante (module 6).</p></li><li class="list__item" id="-jwat3y_197"><p id="-jwat3y_202">Ajoutez le champ <code class="code" id="-jwat3y_203">userId</code> dans <code class="code" id="-jwat3y_204">Task</code> et modifiez le service pour isoler les donn&eacute;es.</p></li><li class="list__item" id="-jwat3y_198"><p id="-jwat3y_205">Ajoutez les champs <code class="code" id="-jwat3y_206">priority</code>, <code class="code" id="-jwat3y_207">tags</code> et <code class="code" id="-jwat3y_208">dueDate</code> avec la validation appropri&eacute;e.</p></li><li class="list__item" id="-jwat3y_199"><p id="-jwat3y_209">Cr&eacute;ez un endpoint <code class="code" id="-jwat3y_210">GET /api/tasks/overdue</code> qui retourne les t&acirc;ches en retard de l'utilisateur connect&eacute;.</p></li><li class="list__item" id="-jwat3y_200"><p id="-jwat3y_211">Cr&eacute;ez un sc&eacute;nario de test complet avec deux utilisateurs qui cr&eacute;ent chacun des t&acirc;ches vari&eacute;es (diff&eacute;rentes priorit&eacute;s, tags, &eacute;ch&eacute;ances) et v&eacute;rifiez que l'isolation fonctionne parfaitement.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-jwat3y_212">La correction compl&egrave;te combine les &eacute;l&eacute;ments des exercices 1 et 2. Voici le r&eacute;capitulatif des fichiers modifi&eacute;s :</p><p id="-jwat3y_213"><span class="control" id="-jwat3y_223"><code class="code" id="-jwat3y_224">model/Priority.java</code></span> (nouveau fichier) :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+public enum Priority {
+    LOW,
+    MEDIUM,
+    HIGH,
+    URGENT
+}
+</div><p id="-jwat3y_215"><span class="control" id="-jwat3y_225"><code class="code" id="-jwat3y_226">model/Task.java</code></span> (version compl&egrave;te) :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.model;
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Document(collection = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    private String id;
+
+    @Indexed
+    @NotBlank(message = &quot;Le titre est obligatoire&quot;)
+    private String title;
+
+    private String description;
+
+    private boolean completed;
+
+    @Indexed
+    private String userId;
+
+    @NotNull(message =
+        &quot;La priorité est obligatoire&quot;)
+    private Priority priority = Priority.MEDIUM;
+
+    private List&lt;String&gt; tags = new ArrayList&lt;&gt;();
+
+    @FutureOrPresent(message =
+        &quot;La date d'échéance ne peut pas &quot;
+        + &quot;être dans le passé&quot;)
+    private LocalDate dueDate;
+}
+</div><p id="-jwat3y_217"><span class="control" id="-jwat3y_227"><code class="code" id="-jwat3y_228">repository/TaskRepository.java</code></span> (version compl&egrave;te) :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.repository;
+
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import org.springframework.data.mongodb.repository
+    .MongoRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+public interface TaskRepository
+        extends MongoRepository&lt;Task, String&gt; {
+
+    List&lt;Task&gt; findByUserId(String userId);
+
+    Optional&lt;Task&gt; findByIdAndUserId(
+        String id, String userId
+    );
+
+    List&lt;Task&gt; findByUserIdAndPriority(
+        String userId, Priority priority
+    );
+
+    List&lt;Task&gt; findByUserIdAndTagsContaining(
+        String userId, String tag
+    );
+
+    List&lt;Task&gt; findByUserIdAndDueDateBeforeAndCompletedFalse(
+        String userId, LocalDate date
+    );
+}
+</div><p id="-jwat3y_219"><span class="control" id="-jwat3y_229"><code class="code" id="-jwat3y_230">service/TaskService.java</code></span> (version compl&egrave;te) :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.service;
+
+import com.example.doitnow.exception
+    .ResourceNotFoundException;
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.model.User;
+import com.example.doitnow.repository.TaskRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context
+    .SecurityContextHolder;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+
+    public TaskService(
+            TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    private String getCurrentUserId() {
+        Authentication auth = SecurityContextHolder
+                .getContext().getAuthentication();
+        User user = (User) auth.getPrincipal();
+        return user.getId();
+    }
+
+    public List&lt;Task&gt; getAllTasks() {
+        return taskRepository
+                .findByUserId(getCurrentUserId());
+    }
+
+    public Task getTaskById(String id) {
+        return taskRepository
+            .findByIdAndUserId(id, getCurrentUserId())
+            .orElseThrow(() -&gt;
+                new ResourceNotFoundException(
+                    &quot;Tâche introuvable : &quot; + id));
+    }
+
+    public Task createTask(Task task) {
+        task.setUserId(getCurrentUserId());
+        return taskRepository.save(task);
+    }
+
+    public Task updateTask(
+            String id, Task updatedTask) {
+        Task existing = getTaskById(id);
+        existing.setTitle(updatedTask.getTitle());
+        existing.setDescription(
+            updatedTask.getDescription());
+        existing.setCompleted(
+            updatedTask.isCompleted());
+        existing.setPriority(
+            updatedTask.getPriority());
+        existing.setTags(updatedTask.getTags());
+        existing.setDueDate(
+            updatedTask.getDueDate());
+        return taskRepository.save(existing);
+    }
+
+    public void deleteTask(String id) {
+        Task existing = getTaskById(id);
+        taskRepository.delete(existing);
+    }
+
+    public List&lt;Task&gt; getTasksByPriority(
+            Priority priority) {
+        return taskRepository
+            .findByUserIdAndPriority(
+                getCurrentUserId(), priority);
+    }
+
+    public List&lt;Task&gt; getTasksByTag(String tag) {
+        return taskRepository
+            .findByUserIdAndTagsContaining(
+                getCurrentUserId(), tag);
+    }
+
+    public List&lt;Task&gt; getOverdueTasks() {
+        return taskRepository
+            .findByUserIdAndDueDateBeforeAndCompletedFalse(
+                getCurrentUserId(), LocalDate.now());
+    }
+}
+</div><p id="-jwat3y_221"><span class="control" id="-jwat3y_231"><code class="code" id="-jwat3y_232">controller/TaskController.java</code></span> (version compl&egrave;te) :</p><div class="code-block" data-lang="java">
+package com.example.doitnow.controller;
+
+import com.example.doitnow.model.Priority;
+import com.example.doitnow.model.Task;
+import com.example.doitnow.service.TaskService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;Task&gt;&gt; getTasks(
+            @RequestParam(required = false)
+                Priority priority,
+            @RequestParam(required = false)
+                String tag) {
+        if (priority != null) {
+            return ResponseEntity.ok(
+                taskService.getTasksByPriority(
+                    priority));
+        }
+        if (tag != null) {
+            return ResponseEntity.ok(
+                taskService.getTasksByTag(tag));
+        }
+        return ResponseEntity.ok(
+            taskService.getAllTasks());
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Task&gt; getTaskById(
+            @PathVariable String id) {
+        return ResponseEntity.ok(
+            taskService.getTaskById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Task&gt; createTask(
+            @Valid @RequestBody Task task) {
+        Task created = taskService.createTask(task);
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(created);
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Task&gt; updateTask(
+            @PathVariable String id,
+            @Valid @RequestBody Task task) {
+        return ResponseEntity.ok(
+            taskService.updateTask(id, task));
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteTask(
+            @PathVariable String id) {
+        taskService.deleteTask(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(&quot;/overdue&quot;)
+    public ResponseEntity&lt;List&lt;Task&gt;&gt;
+            getOverdueTasks() {
+        return ResponseEntity.ok(
+            taskService.getOverdueTasks());
+    }
+}
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jwat3y_233">Dans cette partie, vous avez appris &agrave; isoler les donn&eacute;es entre utilisateurs en ajoutant un champ <code class="code" id="-jwat3y_234">userId</code> r&eacute;f&eacute;ren&ccedil;ant le propri&eacute;taire de chaque t&acirc;che, et en filtrant syst&eacute;matiquement toutes les op&eacute;rations dans la couche Service. Vous avez aussi enrichi le mod&egrave;le <code class="code" id="-jwat3y_235">Task</code> avec des donn&eacute;es embarqu&eacute;es : un enum <code class="code" id="-jwat3y_236">Priority</code>, une liste de tags et une date d'&eacute;ch&eacute;ance. Ces enrichissements exploitent la flexibilit&eacute; du mod&egrave;le document de MongoDB, sans n&eacute;cessiter de tables de jointure comme en SQL. Votre application commence &agrave; ressembler &agrave; un vrai outil de production.</p></section><div class="last-modified">23 octobre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-00.html" class="navigation-links__prev">Module 8 : MongoDB Avanc&eacute; -- Mod&eacute;lisation, Requ&ecirc;tes et Donn&eacute;es R&eacute;elles</a><a href="module-08-02.html" class="navigation-links__next">Auditing Automatique et Requ&ecirc;tes Personnalis&eacute;es</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>
