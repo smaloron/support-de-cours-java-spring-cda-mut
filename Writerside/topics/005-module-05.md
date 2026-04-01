@@ -863,6 +863,25 @@ import java.io.IOException;
 > **Ligne 5 – Vérification `getAuthentication() == null` :** C'est une optimisation. Si un autre filtre a déjà authentifié l'utilisateur (cas improbable dans notre configuration, mais possible), on ne refait pas le travail.
 
 Il faut ensuite "brancher" ce filtre dans notre `SecurityConfig` avant le filtre d'authentification principal.
+
+```java
+// Dans SecurityConfig, ajouter addFilterBefore en fin de la chaine de filtre
+@Bean
+public SecurityFilterChain CustomSecurityFilterChain(HttpSecurity http) throws Exception {
+    http
+            .csrf(AbstractHttpConfigurer::disable)
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/tasks/**").permitAll()
+                    .anyRequest().authenticated()
+            )
+            .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+    return http.build();
+}
+```
+
 </tab>
 </tabs>
 
@@ -923,6 +942,27 @@ public class ApplicationConfig {
         return new BCryptPasswordEncoder();
     }
 }
+```
+
+Il faut ensuite référencer AuthenticationProvider dans SecurityConfig pour indiquer la stratégie d'authentification 
+adoptée (comment récupérer un UserDetails et quel encodeur utiliser pour comparer les mots de passe).
+
+```java
+@Bean
+    public SecurityFilterChain CustomSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/tasks/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authenticationProvider(authenticationProvider)
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
 ```
 
 > **Comment tout cela s'enchaîne-t-il ?**

@@ -888,7 +888,7 @@ services:
     image: mongo-express:latest
     container_name: mongo-express
     ports:
-      - "8082:8081"                 # ⚠️ On mappe sur 8082, car notre app Spring
+      - "8082:8081"                 # On mappe sur 8082, car notre app Spring
                                     # Boot utilise déjà le port 8081
     environment:
       ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017/
@@ -927,7 +927,7 @@ volumes:
 spring.application.name=doItNow
 
 # Port du serveur — On utilise 8081 pour éviter les conflits avec d'autres apps
-# ⚠️ Mongo Express est mappé sur 8082 dans docker-compose.yml pour cette raison
+# Mongo Express est mappé sur 8082 dans docker-compose.yml pour cette raison
 server.port=8081
 
 # --------------------------------------------------------------------------
@@ -1664,7 +1664,7 @@ public class AuthenticationService {
                 // Le pattern Builder rend la création d'objet lisible et fluide.
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                // ⚠️ CRITIQUE : On ne stocke JAMAIS le mot de passe en clair !
+                // CRITIQUE : On ne stocke JAMAIS le mot de passe en clair !
                 // passwordEncoder.encode() utilise BCrypt pour créer un hash irréversible.
                 // Même si la base de données est compromise, les mots de passe restent protégés.
                 // BCrypt inclut un "salt" aléatoire : deux utilisateurs avec le même mot de passe
